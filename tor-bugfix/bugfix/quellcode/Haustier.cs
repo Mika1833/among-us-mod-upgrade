@@ -35,6 +35,8 @@ internal static class Haustier
         // Ist zwischendurch Asche und kommt beim Loslaufen erst als Flamme zurück
         internal bool Asche;
         internal int Zeilen = 4;
+        // Höhe eines Bildes im Bogen. Wer hoch fliegt, braucht mehr Platz nach oben, der Boden bleibt gleich weit unten.
+        internal int Hoch = Hoehe;
         // Gezeichnet in Signalfarben, siehe Farbbild. Im Spiel in der Farbe des Besitzers.
         internal bool Spielerfarbe;
         internal PetData? Eintrag;
@@ -106,6 +108,7 @@ internal static class Haustier
             1, 2, 28, 29, 30, 3, 3, 3, 3, 31, 32, 33, 4, 5, 0, 0, 7, 7, 0,
         });
         art.Zeilen = 5;
+        art.Hoch = Flughoehe;
         return art;
     }
 
@@ -134,6 +137,7 @@ internal static class Haustier
     {
         var art = Neu("Phoenix", "Ashley", 1.15f);
         art.Zeilen = 10;
+        art.Hoch = Flughoehe;
         art.Asche = true;
         art.KunststueckTempo = 12f;
         art.Besonderes = new[]
@@ -150,7 +154,7 @@ internal static class Haustier
     private static readonly int[] Wiedergeburt = { 57, 58, 59, 60, 61, 62, 63 };
     private const float Mindeststand = 1.5f, Abbruchzeit = 0.5f;
 
-    private const int Breite = 288, Hoehe = 224, Spalten = 7;
+    private const int Breite = 288, Hoehe = 224, Flughoehe = 264, Spalten = 7;
     // Im Bild: Mitte des Körpers von links, Pfoten von unten, Größe des stehenden Tiers
     private const float Mitte = 152f, Boden = 12f, Tiergroesse = 180f;
 
@@ -581,9 +585,9 @@ internal static class Haustier
         return art.Boegen[satz] = bogen;
     }
 
-    private static Sprite Bild(Texture2D bogen, int zeilen, int nummer, Vector2 anker, float proEinheit)
+    private static Sprite Bild(Texture2D bogen, int zeilen, int hoch, int nummer, Vector2 anker, float proEinheit)
     {
-        var bild = Sprite.Create(bogen, new Rect(nummer % Spalten * Breite, (zeilen - 1 - nummer / Spalten) * Hoehe, Breite, Hoehe), anker, proEinheit);
+        var bild = Sprite.Create(bogen, new Rect(nummer % Spalten * Breite, (zeilen - 1 - nummer / Spalten) * hoch, Breite, hoch), anker, proEinheit);
         bild.hideFlags |= HideFlags.HideAndDontSave;
         return bild;
     }
@@ -591,10 +595,10 @@ internal static class Haustier
     private static Sprite[] Laden(Art art, Bounds hund, int satz)
     {
         var proEinheit = Tiergroesse / (Mathf.Max(hund.size.y, 0.1f) * art.Groesse);
-        var anker = new Vector2((Mitte - hund.center.x * proEinheit) / Breite, (Boden - hund.min.y * proEinheit) / Hoehe);
+        var anker = new Vector2((Mitte - hund.center.x * proEinheit) / Breite, (Boden - hund.min.y * proEinheit) / art.Hoch);
         _log.LogInfo($"Haustier: {art.Name}{(art.Spielerfarbe ? $" in Farbe {satz}" : "")}, Hund {hund.size.x:0.00} x {hund.size.y:0.00}, unten {hund.min.y:0.00}, Maßstab {proEinheit:0}");
         var bogen = Bogen(art, satz);
-        return Enumerable.Range(0, Spalten * art.Zeilen).Select(i => Bild(bogen, art.Zeilen, i, anker, proEinheit)).ToArray();
+        return Enumerable.Range(0, Spalten * art.Zeilen).Select(i => Bild(bogen, art.Zeilen, art.Hoch, i, anker, proEinheit)).ToArray();
     }
 
     // Das stehende Tier, mittig und so groß wie der Hund auf seiner Kachel.
@@ -603,9 +607,9 @@ internal static class Haustier
         var proEinheit = Mathf.Max(235f / Mathf.Max(hund.size.x, 0.1f), Tiergroesse / Mathf.Max(hund.size.y, 0.1f)) / 1.1f;
         var anker = new Vector2((Mitte - hund.center.x * proEinheit) / Breite, (Boden + Tiergroesse / 2f - hund.center.y * proEinheit) / Hoehe);
         // Tiere in Spielerfarbe zeigen auch auf der Kachel die Farbe, die gerade gewählt ist
-        if (satz != Grundfarbe) return Bild(Bogen(art, satz), art.Zeilen, 0, anker, proEinheit);
+        if (satz != Grundfarbe) return Bild(Bogen(art, satz), art.Zeilen, Hoehe, 0, anker, proEinheit);
         // Eigener kleiner Bogen mit allen Tieren, damit das Menü nicht jeden großen laden muss
         if (!_symbole) _symbole = Textur(Datei("Symbole.png"), "Symbole.png");
-        return Bild(_symbole!, 2, Array.IndexOf(Arten, art), anker, proEinheit);
+        return Bild(_symbole!, 2, Hoehe, Array.IndexOf(Arten, art), anker, proEinheit);
     }
 }
