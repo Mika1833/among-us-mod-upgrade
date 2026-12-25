@@ -110,7 +110,7 @@ online=[
  ('Anti-TP beim Startort','Airship: Einer mit Anti tp wartet bei der Wahl des Startorts, der andere wählt sofort und startet ein Meeting. Danach darf der erste nicht außerhalb der Karte stehen.','Offline wählst nur du, die Bots stehen sofort auf der Karte.'),
  ('Vent-Bug aus Sicht der anderen','Einer springt beim Meeting in den Schacht, der andere schaut zu.','Offline siehst du nur eine Seite.'),
 ]
-b=['<h1>Testplan für den TOR-Bugfix 1.8.8</h1><p class="mut">7 Durchgänge, offline, allein. Mit 1.7.0 sind alle bestanden. Auch die Haustiere aus 1.8.3 bis 1.8.6 sind offline bestätigt. Neu zu prüfen sind die Punkte unter „Nachprüfen in 1.8.8“ und der Teil „Geht nur online“. Häkchen und Notizen merkt sich der Browser auf diesem PC.</p>',
+b=['<h1>Testplan für den TOR-Bugfix 1.8.8</h1><p class="mut">7 Durchgänge, offline, allein. Mit 1.7.0 sind alle bestanden. Auch die Haustiere aus 1.8.3 bis 1.8.8 sind offline bestätigt. Offen ist nur noch der Teil „Geht nur online“. Häkchen und Notizen merkt sich der Browser auf diesem PC.</p>',
 '<h2>Einmal vorbereiten</h2><ol>',
 '<li>'+t('**Beide DLLs** (`TorBugfix.dll`, `MCI-TestBots-TOR.dll`) nach `BepInEx\\plugins` kopieren. Alte Dateien `Cl4ptpDraftFix.dll` und `Cl4ptpHostStats.dll` dort löschen.').replace('`','')+'</li>',
 '<li>'+t('Spiel starten, **Lokal → Spiel erstellen**. Mit **F5** 14 Bots hinzufügen. Mit dir sind das **15 Spieler**. So viele sind es, weil 3 Impostor mit drei verschiedenen Rollen dabei sind und genug Opfer übrig bleiben.')+'</li>',
@@ -146,7 +146,7 @@ nach=[('Kacheln und Namen','Haustier-Menü öffnen und alle eigenen Haustiere an
  ('Dillo','Dillo ausrüsten, nach links und nach rechts laufen, dann stehen bleiben.','Er rollt sich ein und kullert in Laufrichtung. Danach rollt er sich wieder aus.'),
  ('Cubix und Morphling','Runde mit Cubix starten. Mit dem Morphling eine Probe von dir nehmen und verwandeln.','Neben dem Morphling hüpft ein Cubix in deiner Farbe, danach steht dort wieder sein Haustier.'),
  ('Cubix und Camouflager','Mit Cubix die Tarnung des Camouflagers auslösen und abwarten.','Während der Tarnung ist Cubix weg. Danach ist er in der richtigen Farbe zurück.')]
-b.append('<h2>Nachprüfen in 1.8.8</h2><div class="tab"><table><tr><th>Test</th><th>So geht’s</th><th>Richtig ist</th><th>OK</th></tr>'+''.join(f'<tr><td><b>{t(a)}</b></td><td>{t(x)}</td><td>{t(y)}</td><td><input type="checkbox" id="r188_{i}" aria-label="{e(a)} in Ordnung"></td></tr>' for i,(a,x,y) in enumerate(neu,1))+'</table></div>')
+b.append('<h2>Haustiere in 1.8.7 und 1.8.8 (offline bestätigt)</h2><div class="tab"><table><tr><th>Test</th><th>So geht’s</th><th>Richtig ist</th><th>OK</th></tr>'+''.join(f'<tr><td><b>{t(a)}</b></td><td>{t(x)}</td><td>{t(y)}</td><td><input type="checkbox" id="r188_{i}" aria-label="{e(a)} in Ordnung"></td></tr>' for i,(a,x,y) in enumerate(neu,1))+'</table></div>')
 b.append('<h2>Haustiere in 1.8.6 (offline bestätigt)</h2><div class="tab"><table><tr><th>Test</th><th>So geht’s</th><th>Richtig ist</th><th>OK</th></tr>'+''.join(f'<tr><td><b>{t(a)}</b></td><td>{t(x)}</td><td>{t(y)}</td><td><input type="checkbox" id="r186_{i}" aria-label="{e(a)} in Ordnung"></td></tr>' for i,(a,x,y) in enumerate(nach,1))+'</table></div>')
 for n,titel,karte,rollenT,mods,tests in runden:
     b.append(f'<h2>Durchgang {n}: {e(titel)}</h2><p><b>{7 if n>=6 else 15} Spieler, Karte: {e(karte)}</b><br>Rollen: {e(rollenT)}<br>Modifier: {e(mods)}</p><button data-c="c{n}">Code {n} kopieren</button><textarea id="c{n}" readonly aria-label="Code {n}">{C[n]}</textarea>')
@@ -169,13 +169,13 @@ testplan=seite('Testplan TOR-Bugfix 1.8.8','\n'.join(b),js)
 
 # ---------------------------------------------------------------- Änderungen
 A=[('Neu in 1.8.8',[
-('1.8.8','Haustiere laden schneller','Beim ersten Auswählen stockte das Spiel, weil für jedes Einzelbild ein genauer Umriss berechnet wurde. Kermy und Cubix werden jetzt im Hintergrund eingefärbt.','Nachprüfen'),
+('1.8.8','Haustiere laden schneller','Beim ersten Auswählen stockte das Spiel, weil für jedes Einzelbild ein genauer Umriss berechnet wurde. Kermy und Cubix werden jetzt im Hintergrund eingefärbt.','offline bestätigt'),
 ]),('Neu in 1.8.7',[
-('1.8.7','Cerby: hinterer Kopf und Halsbänder','Der hintere Kopf lugt hervor, und jeder Kopf hat ein eigenes Halsband.','Nachprüfen'),
-('1.8.7','Simba, Wattson und Brie','Simba hat längeres Fell, Wattson orange Hände und Füße. Bries hintere Pfote liegt hinter dem Käse.','Nachprüfen'),
-('1.8.7','Professor und Ashley fliegen höher','Dazu läuft ein Schatten am Boden mit.','Nachprüfen'),
-('1.8.7','Pauli: Lampe und Schnauze','Die Lampe geht beim Sprung ins Loch an und nach dem Auftauchen aus. Die Schnauze ist stumpfer.','Nachprüfen'),
-('1.8.7','Dillo: gepunkteter Panzer','Die Punkte sind jetzt am ganzen Panzer.','Nachprüfen'),
+('1.8.7','Cerby: hinterer Kopf und Halsbänder','Der hintere Kopf lugt hervor, und jeder Kopf hat ein eigenes Halsband.','offline bestätigt'),
+('1.8.7','Simba, Wattson und Brie','Simba hat längeres Fell, Wattson orange Hände und Füße. Bries hintere Pfote liegt hinter dem Käse.','offline bestätigt'),
+('1.8.7','Professor und Ashley fliegen höher','Dazu läuft ein Schatten am Boden mit.','offline bestätigt'),
+('1.8.7','Pauli: Lampe und Schnauze','Die Lampe geht beim Sprung ins Loch an und nach dem Auftauchen aus. Die Schnauze ist stumpfer.','offline bestätigt'),
+('1.8.7','Dillo: gepunkteter Panzer','Die Punkte sind jetzt am ganzen Panzer.','offline bestätigt'),
 ]),('Neu in 1.8.6',[
 ('1.8.6','Professor: Ohren drehen sich mit','Bisher drehte sich nur das Gesicht. Dazu sechs neue Zwischenbilder.','offline bestätigt'),
 ('1.8.6','Augen beim Erschrecken','Jedes Tier behält seine Augenfarbe, die Augen werden nur größer. Vorher waren sie bei fast allen kurz weiß.','offline bestätigt'),
@@ -280,7 +280,7 @@ A=[('Neu in 1.8.8',[
 ('1.6.0','Ein Fehler legt nicht mehr alle Rollen lahm','Der Mod aktualisiert alle Rollen in einem Rutsch. Brach eine ab, fielen die dahinter aus.','3.5'),
 ])]
 z=['<h1>Alle Änderungen bis Fassung 1.8.8</h1><p class="mut">Zusatz-Mod für The Other Roles 4.8.1. Die Mod selbst ist unverändert, alles steckt in <b>TorBugfix.dll</b> (bis 1.6.1 hieß sie Cl4ptpDraftFix.dll).</p>',
-'<p><b>Stand der Prüfung:</b> Alle sieben Offline-Durchgänge sind mit 1.7.0 im Spiel bestanden. Die Korrekturen aus 1.7.1 bis 1.7.5 und die Haustiere aus 1.8.0 bis 1.8.6 sind offline bestätigt. Offen sind die Änderungen aus 1.8.7 und 1.8.8 und alles, was nur online geht. Die letzte Spalte nennt den passenden Test im Testplan. „–“ heißt: kein eigener Test, weil die Lage nur zufällig oder sehr selten entsteht.</p>',
+'<p><b>Stand der Prüfung:</b> Alle sieben Offline-Durchgänge sind mit 1.7.0 im Spiel bestanden. Die Korrekturen aus 1.7.1 bis 1.7.5 und die Haustiere aus 1.8.0 bis 1.8.8 sind offline bestätigt. Offen ist alles, was nur online geht. Die letzte Spalte nennt den passenden Test im Testplan. „–“ heißt: kein eigener Test, weil die Lage nur zufällig oder sehr selten entsteht.</p>',
 '<p><b>Online brauchen alle Mitspieler dieselbe DLL.</b></p>']
 for titel,zeilen in A:
     z.append(f'<h2>{titel}</h2><div class="tab"><table><tr><th>Seit</th><th>Änderung</th><th>Begründung</th><th>Test</th></tr>'+''.join(f'<tr><td>{v}</td><td><b>{t(a)}</b></td><td>{t(w)}</td><td>{x}</td></tr>' for v,a,w,x in zeilen)+'</table></div>')
