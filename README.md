@@ -30,7 +30,7 @@ In `werkzeuge/haustiere`: `python3 neu4/bau.py [stil nager eule grab drei frosch
 `neu4/bau.py` ändert die Vorlagen aus `end/`, deshalb Änderungen dort eintragen und nicht in den erzeugten `neu4/*.js`.
 
 ## Stand
-- Alle sieben Offline-Durchgänge sind mit 1.7.0 bestanden. 1.8.6 ist gebaut, aber noch nicht im Spiel getestet.
+- Alle sieben Offline-Durchgänge sind mit 1.7.0 bestanden. 1.8.6 ist offline bestätigt, online ist noch nichts getestet.
 - Alles, was nur online geht, ist offen. Online brauchen alle dieselbe `TorBugfix.dll`.
 - Geprüft wird gegen die Schnittstellen von 2026.9.29, neuere gibt es bisher nicht öffentlich.
 
