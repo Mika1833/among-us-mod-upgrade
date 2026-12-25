@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Reflection;
 using AmongUs.Data;
 using BepInEx.Logging;
@@ -45,6 +46,8 @@ internal static class Haustier
         internal int SymbolSatz = Grundfarbe;
         // Je Farbe ein Satz. Ohne Spielerfarbe gibt es nur einen.
         internal readonly Dictionary<int, Texture2D> Boegen = new();
+        // Bilder, die gerade nebenher eingefärbt werden
+        internal readonly Dictionary<int, Task<byte[]>> InArbeit = new();
         internal readonly Dictionary<int, Sprite[]> Bilder = new();
     }
 
@@ -178,6 +181,7 @@ internal static class Haustier
     private static readonly Dictionary<int, (CosmeticsLayer Figur, string Kennung)> Figuren = new();
     private static readonly List<(Art Art, SpriteRenderer Bild)> Kacheln = new();
     private static float _menueSeit;
+    private static int _zuletztGeladen = -1;
 
     internal static void Patch(Harmony harmony, Assembly tor, ManualLogSource log)
     {
@@ -306,7 +310,8 @@ internal static class Haustier
 
                 if (!art.Symbol || art.SymbolSatz != satz)
                 {
-                    art.Symbol = Symbol(art, art.SymbolGroesse, satz);
+                    if (Symbol(art, art.SymbolGroesse, satz) is not { } symbol) continue;
+                    art.Symbol = symbol;
                     art.SymbolSatz = satz;
                 }
 
@@ -446,7 +451,21 @@ internal static class Haustier
         }
 
         var satz = Satz(art, farbe);
-        if (!art.Bilder.TryGetValue(satz, out var bilder) || !bilder[0]) art.Bilder[satz] = bilder = Laden(art, _hund.Value, satz);
+        var nummer = tier.GetInstanceID();
+        if (!Original.ContainsKey(nummer)) Original[nummer] = teile.Select(t => t ? t.sprite : null).ToArray();
+        if (!art.Bilder.TryGetValue(satz, out var bilder) || !bilder[0])
+        {
+            bilder = Laden(art, _hund.Value, satz);
+            if (bilder == null)
+            {
+                // Noch nicht fertig: kurz unsichtbar, sonst blitzt der Hund auf.
+                foreach (var teil in teile)
+                    if (teil) teil.sprite = null;
+                return;
+            }
+
+            art.Bilder[satz] = bilder;
+        }
 
         var folge = Ist(clip, tier.walkClip) ? art.Laufen
             : Ist(clip, tier.sadClip) ? art.Trauern
@@ -454,8 +473,6 @@ internal static class Haustier
             : Ist(clip, tier.scaredClip) ? art.Erschrecken
             : art.Stehen;
         var proSekunde = folge == art.Laufen ? art.Tempo : folge == art.Streicheln ? 10f : folge == art.Erschrecken ? 8f : folge == art.Trauern ? 1f : 5f;
-        var nummer = tier.GetInstanceID();
-        if (!Original.ContainsKey(nummer)) Original[nummer] = teile.Select(t => t ? t.sprite : null).ToArray();
         teile[0].sprite = bilder[Zwischenbild(art, nummer, folge) ?? Kunstbild(art, nummer, folge) ?? folge[(int)(Time.time * proSekunde) % folge.Length]];
         for (var i = 1; i < teile.Length; i++)
             if (teile[i]) teile[i].sprite = null;
@@ -548,7 +565,8 @@ internal static class Haustier
 
     private static int Satz(Art art, int farbe) => art.Spielerfarbe && farbe >= 0 && farbe < Palette.PlayerColors.Length ? farbe : Grundfarbe;
 
-    private static byte[] Gefaerbt(byte[] png, int satz, byte[]? fest)
+    // Das Einfärben dauert bis zu einer Zehntelsekunde und braucht das Spiel nicht, also läuft es nebenher.
+    private static Task<byte[]> Gefaerbt(Art art, int satz)
     {
         Color32 koerper = new(0x34, 0xB6, 0xE8, 255), schatten = new(0x1A, 0x5C, 0x9C, 255);
         if (satz != Grundfarbe)
@@ -557,7 +575,9 @@ internal static class Haustier
             schatten = Palette.ShadowColors[satz];
         }
 
-        return Farbbild.Einfaerben(png, (koerper.r, koerper.g, koerper.b), (schatten.r, schatten.g, schatten.b), fest);
+        // Farben hier schon lesen, der Hintergrund darf nichts vom Spiel anfassen.
+        var (k, s) = ((koerper.r, koerper.g, koerper.b), (schatten.r, schatten.g, schatten.b));
+        return Task.Run(() => Farbbild.Einfaerben(Datei(art.Datei), k, s, art.Fest == null ? null : Datei(art.Fest)));
     }
 
     private static byte[] Datei(string name)
@@ -576,40 +596,60 @@ internal static class Haustier
         return bogen;
     }
 
-    private static Texture2D Bogen(Art art, int satz)
+    // Nichts heißt: noch nicht so weit, im nächsten Bild wieder fragen.
+    private static Texture2D? Bogen(Art art, int satz)
     {
         if (art.Boegen.TryGetValue(satz, out var fertig) && fertig) return fertig;
-        var png = Datei(art.Datei);
-        if (art.Spielerfarbe) png = Gefaerbt(png, satz, art.Fest == null ? null : Datei(art.Fest));
-        var bogen = Textur(png, art.Datei);
+        Task<byte[]>? arbeit = null;
+        if (art.Spielerfarbe)
+        {
+            if (!art.InArbeit.TryGetValue(satz, out arbeit)) art.InArbeit[satz] = arbeit = Gefaerbt(art, satz);
+            if (!arbeit.IsCompleted) return null;
+        }
+
+        // Höchstens ein Bogen pro Bild des Spiels, damit sich mehrere neue Tiere nicht aufstauen.
+        if (_zuletztGeladen == Time.frameCount) return null;
+        _zuletztGeladen = Time.frameCount;
+        art.InArbeit.Remove(satz);
+        var uhr = Stopwatch.StartNew();
+        var bogen = Textur(arbeit?.GetAwaiter().GetResult() ?? Datei(art.Datei), art.Datei);
+        _log.LogInfo($"Haustier: Bogen von {art.Name} in {uhr.ElapsedMilliseconds} ms geladen");
         return art.Boegen[satz] = bogen;
     }
 
-    private static Sprite Bild(Texture2D bogen, int zeilen, int hoch, int nummer, Vector2 anker, float proEinheit)
+    // Als Rechteck. Den genauen Umriss, den Unity sonst für jedes Bild berechnet, braucht hier niemand, und er kostet viel Zeit.
+    // Der leere Rand bleibt weg, damit an den Kanten nicht das Nachbarbild durchscheint.
+    private static Sprite Bild(Texture2D bogen, string datei, int zeilen, int hoch, int nummer, Vector2 anker, float proEinheit)
     {
-        var bild = Sprite.Create(bogen, new Rect(nummer % Spalten * Breite, (zeilen - 1 - nummer / Spalten) * hoch, Breite, hoch), anker, proEinheit);
+        var rand = Raender.Von[datei];
+        var ausschnitt = new Rect(nummer % Spalten * Breite + rand.Links, (zeilen - 1 - nummer / Spalten) * hoch + rand.Unten,
+            Breite - rand.Links - rand.Rechts, hoch - rand.Unten - rand.Oben);
+        var mitte = new Vector2((anker.x * Breite - rand.Links) / ausschnitt.width, (anker.y * hoch - rand.Unten) / ausschnitt.height);
+        var bild = Sprite.Create(bogen, ausschnitt, mitte, proEinheit, 0, SpriteMeshType.FullRect);
         bild.hideFlags |= HideFlags.HideAndDontSave;
         return bild;
     }
 
-    private static Sprite[] Laden(Art art, Bounds hund, int satz)
+    private static Sprite[]? Laden(Art art, Bounds hund, int satz)
     {
+        if (Bogen(art, satz) is not { } bogen) return null;
         var proEinheit = Tiergroesse / (Mathf.Max(hund.size.y, 0.1f) * art.Groesse);
         var anker = new Vector2((Mitte - hund.center.x * proEinheit) / Breite, (Boden - hund.min.y * proEinheit) / art.Hoch);
-        _log.LogInfo($"Haustier: {art.Name}{(art.Spielerfarbe ? $" in Farbe {satz}" : "")}, Hund {hund.size.x:0.00} x {hund.size.y:0.00}, unten {hund.min.y:0.00}, Maßstab {proEinheit:0}");
-        var bogen = Bogen(art, satz);
-        return Enumerable.Range(0, Spalten * art.Zeilen).Select(i => Bild(bogen, art.Zeilen, art.Hoch, i, anker, proEinheit)).ToArray();
+        var uhr = Stopwatch.StartNew();
+        var bilder = Enumerable.Range(0, Spalten * art.Zeilen).Select(i => Bild(bogen, art.Datei, art.Zeilen, art.Hoch, i, anker, proEinheit)).ToArray();
+        _log.LogInfo($"Haustier: {art.Name}{(art.Spielerfarbe ? $" in Farbe {satz}" : "")}, Hund {hund.size.x:0.00} x {hund.size.y:0.00}, unten {hund.min.y:0.00}, Maßstab {proEinheit:0}, {bilder.Length} Bilder in {uhr.ElapsedMilliseconds} ms");
+        return bilder;
     }
 
     // Das stehende Tier, mittig und so groß wie der Hund auf seiner Kachel.
-    private static Sprite Symbol(Art art, Bounds hund, int satz)
+    private static Sprite? Symbol(Art art, Bounds hund, int satz)
     {
         var proEinheit = Mathf.Max(235f / Mathf.Max(hund.size.x, 0.1f), Tiergroesse / Mathf.Max(hund.size.y, 0.1f)) / 1.1f;
         var anker = new Vector2((Mitte - hund.center.x * proEinheit) / Breite, (Boden + Tiergroesse / 2f - hund.center.y * proEinheit) / Hoehe);
         // Tiere in Spielerfarbe zeigen auch auf der Kachel die Farbe, die gerade gewählt ist
-        if (satz != Grundfarbe) return Bild(Bogen(art, satz), art.Zeilen, Hoehe, 0, anker, proEinheit);
+        if (satz != Grundfarbe) return Bogen(art, satz) is { } bogen ? Bild(bogen, art.Datei, art.Zeilen, Hoehe, 0, anker, proEinheit) : null;
         // Eigener kleiner Bogen mit allen Tieren, damit das Menü nicht jeden großen laden muss
         if (!_symbole) _symbole = Textur(Datei("Symbole.png"), "Symbole.png");
-        return Bild(_symbole!, 2, Hoehe, Array.IndexOf(Arten, art), anker, proEinheit);
+        return Bild(_symbole!, "Symbole.png", 2, Hoehe, Array.IndexOf(Arten, art), anker, proEinheit);
     }
 }

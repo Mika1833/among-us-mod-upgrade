@@ -1,4 +1,4 @@
-# Bugfix für The Other Roles 4.8.1 (Fassung 1.8.7)
+# Bugfix für The Other Roles 4.8.1 (Fassung 1.8.8)
 
 Im Port 4.8.1 startet die Rollenwahl (Role Draft) nicht, und alle bleiben ohne Rolle. Diese kleine Zusatz-Mod startet
 sie wieder. Dazu behebt sie weitere Stellen:
@@ -73,6 +73,12 @@ Neu in 1.6.4:
 
 - **Skip-Knopf:** Er bleibt, wenn während eines Meetings jemand das Spiel verlässt. In Notfall-Meetings mit
   "Block Skipping In Emergency Meetings" fehlt er weiterhin, das ist so gewollt
+
+Neu in 1.8.8:
+
+- **Haustiere laden schneller:** Beim ersten Auswählen eines eigenen Haustiers soll das Spiel nicht mehr so lange stocken.
+  Kermy und Cubix werden im Hintergrund eingefärbt und erscheinen dadurch einen Augenblick später. Die Ladezeiten stehen
+  in der `LogOutput.log`
 
 Neu in 1.8.7, acht Haustiere überarbeitet:
 
@@ -185,8 +191,8 @@ Neu in 1.7.0, erstmals nicht nur Fehlerkorrekturen:
 Dafür brauchen online wirklich alle dieselbe Fassung, sonst sehen Mitspieler andere Farben, Rollen und Sieger.
 
 Alle sieben Offline-Durchgänge des Testplans sind mit 1.7.0 bestanden. Die Korrekturen aus 1.7.1 bis 1.7.5 und die
-Haustiere aus 1.8.0 bis 1.8.6 sind offline bestätigt. Die neuen Zeichnungen aus
-1.8.7 und alles, was nur online geht, sind noch nicht im laufenden Spiel getestet.
+Haustiere aus 1.8.0 bis 1.8.6 sind offline bestätigt. Die Änderungen aus
+1.8.7 und 1.8.8 und alles, was nur online geht, sind noch nicht im laufenden Spiel getestet.
 
 ## Einrichten
 

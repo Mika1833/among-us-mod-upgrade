@@ -110,7 +110,7 @@ online=[
  ('Anti-TP beim Startort','Airship: Einer mit Anti tp wartet bei der Wahl des Startorts, der andere wählt sofort und startet ein Meeting. Danach darf der erste nicht außerhalb der Karte stehen.','Offline wählst nur du, die Bots stehen sofort auf der Karte.'),
  ('Vent-Bug aus Sicht der anderen','Einer springt beim Meeting in den Schacht, der andere schaut zu.','Offline siehst du nur eine Seite.'),
 ]
-b=['<h1>Testplan für den TOR-Bugfix 1.8.7</h1><p class="mut">7 Durchgänge, offline, allein. Mit 1.7.0 sind alle bestanden. Auch die Haustiere aus 1.8.3 bis 1.8.6 sind offline bestätigt. Neu zu prüfen sind die Punkte unter „Nachprüfen in 1.8.7“ und der Teil „Geht nur online“. Häkchen und Notizen merkt sich der Browser auf diesem PC.</p>',
+b=['<h1>Testplan für den TOR-Bugfix 1.8.8</h1><p class="mut">7 Durchgänge, offline, allein. Mit 1.7.0 sind alle bestanden. Auch die Haustiere aus 1.8.3 bis 1.8.6 sind offline bestätigt. Neu zu prüfen sind die Punkte unter „Nachprüfen in 1.8.8“ und der Teil „Geht nur online“. Häkchen und Notizen merkt sich der Browser auf diesem PC.</p>',
 '<h2>Einmal vorbereiten</h2><ol>',
 '<li>'+t('**Beide DLLs** (`TorBugfix.dll`, `MCI-TestBots-TOR.dll`) nach `BepInEx\\plugins` kopieren. Alte Dateien `Cl4ptpDraftFix.dll` und `Cl4ptpHostStats.dll` dort löschen.').replace('`','')+'</li>',
 '<li>'+t('Spiel starten, **Lokal → Spiel erstellen**. Mit **F5** 14 Bots hinzufügen. Mit dir sind das **15 Spieler**. So viele sind es, weil 3 Impostor mit drei verschiedenen Rollen dabei sind und genug Opfer übrig bleiben.')+'</li>',
@@ -121,7 +121,9 @@ b=['<h1>Testplan für den TOR-Bugfix 1.8.7</h1><p class="mut">7 Durchgänge, off
 '<div class="tab"><table><tr><th>Taste</th><th>Wirkung</th></tr>'+''.join(f'<tr><td>{a}</td><td>{x}</td></tr>' for a,x in [('F9 / F10','nächsten / vorherigen Spieler steuern'),('F8','Meeting starten'),('F7','Runde beenden'),('F5 / F11','Bot dazu / alle Bots weg (nur in der Lobby)')])+'</table></div>',
 '<p>In der Abstimmung stimmen alle Bots wie du. „Abstimmen“ heißt im Plan: überspringen, wenn nichts anderes dasteht. Die Bots laufen nicht, deshalb stehen am Anfang alle am Startpunkt zusammen. Das ist für viele Tests praktisch.</p>',
 '<p>Welcher Bot welche Rolle und welchen Modifier bekommt, ist Zufall. Die Rollen selbst sind in den Durchgängen 1 bis 4, 6 und 7 immer alle dabei.</p>']
-neu=[('Cerby','Cerby ausrüsten, stehen, laufen und streicheln.','Der hintere Kopf lugt hervor, jeder Kopf hat ein Halsband. Nichts ist abgeschnitten.'),
+neu=[('Kein Ruckeln','Spiel frisch starten, Haustier-Menü öffnen und alle eigenen Tiere nacheinander einmal anklicken.','Kein längeres Stocken mehr. Kermy und Cubix dürfen einen Augenblick später erscheinen.'),
+ ('Ränder','Dabei auf die Kanten achten, vor allem bei Ashley, Dillo, Simba und Wattson.','Nichts ist abgeschnitten, und nirgends erscheinen Striche oder Punkte neben dem Tier.'),
+ ('Cerby','Cerby ausrüsten, stehen, laufen und streicheln.','Der hintere Kopf lugt hervor, jeder Kopf hat ein Halsband. Nichts ist abgeschnitten.'),
  ('Simba','Simba ausrüsten, stehen und laufen.','Das Fell ist lang und rundum zerzaust.'),
  ('Wattson','Wattson ausrüsten, stehen und laufen.','Hände und Füße sind orange.'),
  ('Brie','Brie ausrüsten, laufen und stehen bleiben.','Die hintere Pfote liegt hinter dem Käse, die vordere davor.'),
@@ -144,7 +146,7 @@ nach=[('Kacheln und Namen','Haustier-Menü öffnen und alle eigenen Haustiere an
  ('Dillo','Dillo ausrüsten, nach links und nach rechts laufen, dann stehen bleiben.','Er rollt sich ein und kullert in Laufrichtung. Danach rollt er sich wieder aus.'),
  ('Cubix und Morphling','Runde mit Cubix starten. Mit dem Morphling eine Probe von dir nehmen und verwandeln.','Neben dem Morphling hüpft ein Cubix in deiner Farbe, danach steht dort wieder sein Haustier.'),
  ('Cubix und Camouflager','Mit Cubix die Tarnung des Camouflagers auslösen und abwarten.','Während der Tarnung ist Cubix weg. Danach ist er in der richtigen Farbe zurück.')]
-b.append('<h2>Nachprüfen in 1.8.7</h2><div class="tab"><table><tr><th>Test</th><th>So geht’s</th><th>Richtig ist</th><th>OK</th></tr>'+''.join(f'<tr><td><b>{t(a)}</b></td><td>{t(x)}</td><td>{t(y)}</td><td><input type="checkbox" id="r187_{i}" aria-label="{e(a)} in Ordnung"></td></tr>' for i,(a,x,y) in enumerate(neu,1))+'</table></div>')
+b.append('<h2>Nachprüfen in 1.8.8</h2><div class="tab"><table><tr><th>Test</th><th>So geht’s</th><th>Richtig ist</th><th>OK</th></tr>'+''.join(f'<tr><td><b>{t(a)}</b></td><td>{t(x)}</td><td>{t(y)}</td><td><input type="checkbox" id="r188_{i}" aria-label="{e(a)} in Ordnung"></td></tr>' for i,(a,x,y) in enumerate(neu,1))+'</table></div>')
 b.append('<h2>Haustiere in 1.8.6 (offline bestätigt)</h2><div class="tab"><table><tr><th>Test</th><th>So geht’s</th><th>Richtig ist</th><th>OK</th></tr>'+''.join(f'<tr><td><b>{t(a)}</b></td><td>{t(x)}</td><td>{t(y)}</td><td><input type="checkbox" id="r186_{i}" aria-label="{e(a)} in Ordnung"></td></tr>' for i,(a,x,y) in enumerate(nach,1))+'</table></div>')
 for n,titel,karte,rollenT,mods,tests in runden:
     b.append(f'<h2>Durchgang {n}: {e(titel)}</h2><p><b>{7 if n>=6 else 15} Spieler, Karte: {e(karte)}</b><br>Rollen: {e(rollenT)}<br>Modifier: {e(mods)}</p><button data-c="c{n}">Code {n} kopieren</button><textarea id="c{n}" readonly aria-label="Code {n}">{C[n]}</textarea>')
@@ -163,10 +165,12 @@ document.querySelectorAll('button[data-c]').forEach(k=>{const alt=k.textContent;
  if(!ok)try{await navigator.clipboard.writeText(f.value);ok=true}catch{}
  k.textContent=ok?'Kopiert':'Bitte Strg+C drücken';setTimeout(()=>k.textContent=alt,2000)}});
 </script>'''
-testplan=seite('Testplan TOR-Bugfix 1.8.7','\n'.join(b),js)
+testplan=seite('Testplan TOR-Bugfix 1.8.8','\n'.join(b),js)
 
 # ---------------------------------------------------------------- Änderungen
-A=[('Neu in 1.8.7',[
+A=[('Neu in 1.8.8',[
+('1.8.8','Haustiere laden schneller','Beim ersten Auswählen stockte das Spiel, weil für jedes Einzelbild ein genauer Umriss berechnet wurde. Kermy und Cubix werden jetzt im Hintergrund eingefärbt.','Nachprüfen'),
+]),('Neu in 1.8.7',[
 ('1.8.7','Cerby: hinterer Kopf und Halsbänder','Der hintere Kopf lugt hervor, und jeder Kopf hat ein eigenes Halsband.','Nachprüfen'),
 ('1.8.7','Simba, Wattson und Brie','Simba hat längeres Fell, Wattson orange Hände und Füße. Bries hintere Pfote liegt hinter dem Käse.','Nachprüfen'),
 ('1.8.7','Professor und Ashley fliegen höher','Dazu läuft ein Schatten am Boden mit.','Nachprüfen'),
@@ -275,8 +279,8 @@ A=[('Neu in 1.8.7',[
 ('1.5.0','Unteroptionen ausgeschalteter Rollen verschwinden','Der Mod prüfte nur zwei Ebenen.','5.3'),
 ('1.6.0','Ein Fehler legt nicht mehr alle Rollen lahm','Der Mod aktualisiert alle Rollen in einem Rutsch. Brach eine ab, fielen die dahinter aus.','3.5'),
 ])]
-z=['<h1>Alle Änderungen bis Fassung 1.8.7</h1><p class="mut">Zusatz-Mod für The Other Roles 4.8.1. Die Mod selbst ist unverändert, alles steckt in <b>TorBugfix.dll</b> (bis 1.6.1 hieß sie Cl4ptpDraftFix.dll).</p>',
-'<p><b>Stand der Prüfung:</b> Alle sieben Offline-Durchgänge sind mit 1.7.0 im Spiel bestanden. Die Korrekturen aus 1.7.1 bis 1.7.5 und die Haustiere aus 1.8.0 bis 1.8.6 sind offline bestätigt. Offen sind die neuen Zeichnungen aus 1.8.7 und alles, was nur online geht. Die letzte Spalte nennt den passenden Test im Testplan. „–“ heißt: kein eigener Test, weil die Lage nur zufällig oder sehr selten entsteht.</p>',
+z=['<h1>Alle Änderungen bis Fassung 1.8.8</h1><p class="mut">Zusatz-Mod für The Other Roles 4.8.1. Die Mod selbst ist unverändert, alles steckt in <b>TorBugfix.dll</b> (bis 1.6.1 hieß sie Cl4ptpDraftFix.dll).</p>',
+'<p><b>Stand der Prüfung:</b> Alle sieben Offline-Durchgänge sind mit 1.7.0 im Spiel bestanden. Die Korrekturen aus 1.7.1 bis 1.7.5 und die Haustiere aus 1.8.0 bis 1.8.6 sind offline bestätigt. Offen sind die Änderungen aus 1.8.7 und 1.8.8 und alles, was nur online geht. Die letzte Spalte nennt den passenden Test im Testplan. „–“ heißt: kein eigener Test, weil die Lage nur zufällig oder sehr selten entsteht.</p>',
 '<p><b>Online brauchen alle Mitspieler dieselbe DLL.</b></p>']
 for titel,zeilen in A:
     z.append(f'<h2>{titel}</h2><div class="tab"><table><tr><th>Seit</th><th>Änderung</th><th>Begründung</th><th>Test</th></tr>'+''.join(f'<tr><td>{v}</td><td><b>{t(a)}</b></td><td>{t(w)}</td><td>{x}</td></tr>' for v,a,w,x in zeilen)+'</table></div>')
@@ -289,18 +293,18 @@ z.append('''<h2>Test-Bots (MCI-TestBots-TOR.dll, Fassung 1.0.8)</h2><ul>
 <li><b>Portal-Sprung:</b> Bei einem starken Ruckler kann er ausfallen.</li>
 </ul>
 <p class="mut">Statistik und Discord sind nicht enthalten. Sie kommen später als eigene DLL dazu.</p>''')
-aend=seite('Änderungen TOR-Bugfix 1.8.7','\n'.join(z))
+aend=seite('Änderungen TOR-Bugfix 1.8.8','\n'.join(z))
 nums={f'{n}.{i}' for n,*_,ts in runden for i in range(1,len(ts)+1)}
 for _,zs in A:
     for *_x,x in zs:
         for k in re.findall(r'\d+\.\d+',x): assert k in nums,k
-assert V=='1.8.7','Versionstexte in doku.py anpassen'
-O=R+'/ausgabe/TOR-Bugfix-1.8.7'; shutil.rmtree(O,ignore_errors=True)
+assert V=='1.8.8','Versionstexte in doku.py anpassen'
+O=R+'/ausgabe/TOR-Bugfix-1.8.8'; shutil.rmtree(O,ignore_errors=True)
 for d in ('','/DLLs','/Codes','/Anleitungen'): os.makedirs(O+d,exist_ok=True)
 w=lambda f,s:open(O+'/'+f,'w',encoding='utf-8-sig' if f.endswith('txt') and 'Codes' not in f else 'utf-8',newline='\r\n' if f.endswith('.txt') and 'Codes' not in f else '').write(s)
 w('TESTPLAN.html',testplan); w('AENDERUNGEN.html',aend)
 for n in C: w(f'Codes/Durchgang-{n}.txt',C[n])
-w('LIES-MICH.txt','''TOR-Bugfix 1.8.7 für The Other Roles 4.8.1
+w('LIES-MICH.txt','''TOR-Bugfix 1.8.8 für The Other Roles 4.8.1
 =======================================
 
 1. Among Us beenden.
