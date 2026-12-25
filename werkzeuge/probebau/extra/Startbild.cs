@@ -13,7 +13,7 @@ namespace TorBugfix;
 /// </summary>
 internal static class Startbild
 {
-    private const int Feld = 304, Spalten = 6, Anzahl = 28;
+    private const int Feld = 304, Spalten = 6, Anzahl = 29;
 
     private static ManualLogSource _log = null!;
     private static bool _aus;
