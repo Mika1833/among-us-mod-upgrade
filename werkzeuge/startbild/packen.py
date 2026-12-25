@@ -19,7 +19,7 @@ ORANGE,PINK,GRUEN,TUERKIS=((240,125,13),(180,62,21)),((237,84,186),(171,43,173))
 bilder=[(tier(n),230) for n in ('Zerberus','Katze','Helferlein','Maus','Ratte','Maulwurf','Guerteltier','Wildschwein','Einsiedlerkrebs')]
 bilder+=[(tier('Eule',264,8),230),(tier('Phoenix',264,8),230)]
 bilder+=[(tier('Frosch',224,0,ORANGE),190),(tier('Frosch',224,0,GRUEN),190),(tier('Quader',224,0,PINK),160),(tier('Quader',224,0,TUERKIS),160)]
-bilder+=[(Image.open(H+'figuren/'+f+'.png').convert('RGBA'),288) for f in ('fuchs','zylinder','muetze','bandana','augen','lorbeer','hexe','bart','party','katze','burger','klauen')]
+bilder+=[(Image.open(H+'figuren/'+f+'.png').convert('RGBA'),288) for f in ('fuchs','zylinder','muetze','bandana','augen','lorbeer','hexe','bart','party','katze','burger','klauen','helm')]
 z=-(-len(bilder)//6); bogen=Image.new('RGBA',(6*FELD,z*FELD))
 for nr,(b,gross) in enumerate(bilder):
     s=gross/max(b.size); b=b.resize((round(b.width*s),round(b.height*s)),Image.LANCZOS)
