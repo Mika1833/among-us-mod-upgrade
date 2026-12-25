@@ -1,0 +1,46 @@
+TEST-EINSTELLUNGEN FÜR THE OTHER ROLES 4.8.1
+============================================
+
+Kurze Abklingzeiten, viele Ladungen, alle Rollen möglich. Nur zum Testen gedacht, nicht für echte Runden.
+
+SCHNELL EINRICHTEN
+------------------
+1. Lokale Lobby öffnen und in den TOR-Einstellungen "Preset" auf "Preset 2" stellen.
+   So bleiben eure echten Einstellungen in Preset 1. Nutzt ihr Preset 2 schon, kopiert es vorher mit dem
+   Kopieren-Knopf und hebt den Text auf.
+2. TEST-EINSTELLUNGEN-CODE.txt öffnen, alles markieren (Strg+A) und kopieren (Strg+C).
+3. Im Einstellungsmenü auf den Einfügen-Knopf klicken (neben dem Kopieren-Knopf).
+   Er wird kurz GELB. Das ist hier richtig, denn der Code enthält nur die TOR-Werte. Rot heißt: nicht übernommen.
+4. Die Among-Us-Einstellungen von Hand setzen, siehe unten.
+
+Nach einem Neustart des Spiels oder einem Preset-Wechsel den Code einfach neu einfügen. TOR speichert
+eingefügte Werte nicht dauerhaft.
+
+AMONG-US-EINSTELLUNGEN (von Hand)
+---------------------------------
+Impostors                 2     (Spy gibt es erst ab 2, die Mafia ab 3)
+Kill Cooldown             10 s  (oder der kleinste Wert, den das Menü anbietet)
+Player Speed              1,5x
+Emergency Meetings        9
+Emergency Cooldown        0 s   (gilt auch für den Mayor-Knopf)
+Discussion Time           0 s
+Voting Time               60 s  (genug Zeit für den Wechsel mit F9)
+Aufgaben                  1 Common, 0 Long, 1 Short
+
+Dazu 9 Bots (F5). Bei weniger Spielern endet die Runde schon nach wenigen Kills.
+
+EINE BESTIMMTE ROLLE TESTEN
+---------------------------
+Draft ausschalten, die Rolle auf 100% stellen und die Runde starten. Dann mit F9 zu dem Spieler wechseln,
+der sie bekommen hat. Mit Draft zeigt dir die Auswahl bis zu 15 zufällige passende Rollen.
+
+GUT ZU WISSEN
+-------------
+- 10 Sekunden sind bei vielen Rollen das Minimum, das der Mod erlaubt.
+- Beim Rundenstart zählen die Knöpfe einmalig etwa 16 Sekunden herunter, egal was eingestellt ist.
+- Modifier (Lovers, Mini, Invert usw.) sind alle aus, damit sie die Tests nicht stören.
+- Vulture gewinnt nach 3 Leichen, dann endet die Runde.
+
+GEÄNDERTE WERTE
+===============
+Alles, was hier nicht steht, ist auf dem Standardwert.

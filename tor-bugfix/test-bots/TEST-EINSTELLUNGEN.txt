@@ -1,0 +1,159 @@
+﻿TEST-EINSTELLUNGEN FÜR THE OTHER ROLES 4.8.1
+============================================
+
+Kurze Abklingzeiten, viele Ladungen, alle Rollen möglich. Nur zum Testen gedacht, nicht für echte Runden.
+
+SCHNELL EINRICHTEN
+------------------
+1. Lokale Lobby öffnen und in den TOR-Einstellungen "Preset" auf "Preset 2" stellen.
+   So bleiben eure echten Einstellungen in Preset 1. Nutzt ihr Preset 2 schon, kopiert es vorher mit dem
+   Kopieren-Knopf und hebt den Text auf.
+2. TEST-EINSTELLUNGEN-CODE.txt öffnen, alles markieren (Strg+A) und kopieren (Strg+C).
+3. Im Einstellungsmenü auf den Einfügen-Knopf klicken (neben dem Kopieren-Knopf).
+   Er wird kurz GELB. Das ist hier richtig, denn der Code enthält nur die TOR-Werte. Rot heißt: nicht übernommen.
+4. Die Among-Us-Einstellungen von Hand setzen, siehe unten.
+
+Nach einem Neustart des Spiels oder einem Preset-Wechsel den Code einfach neu einfügen. TOR speichert
+eingefügte Werte nicht dauerhaft.
+
+AMONG-US-EINSTELLUNGEN (von Hand)
+---------------------------------
+Impostors                 2     (Spy gibt es erst ab 2, die Mafia ab 3)
+Kill Cooldown             10 s  (oder der kleinste Wert, den das Menü anbietet)
+Player Speed              1,5x
+Emergency Meetings        9
+Emergency Cooldown        0 s   (gilt auch für den Mayor-Knopf)
+Discussion Time           0 s
+Voting Time               60 s  (genug Zeit für den Wechsel mit F9)
+Aufgaben                  1 Common, 0 Long, 1 Short
+
+Dazu 9 Bots (F5). Bei weniger Spielern endet die Runde schon nach wenigen Kills.
+
+EINE BESTIMMTE ROLLE TESTEN
+---------------------------
+Draft ausschalten, die Rolle auf 100% stellen und die Runde starten. Dann mit F9 zu dem Spieler wechseln,
+der sie bekommen hat. Mit Draft zeigt dir die Auswahl bis zu 15 zufällige passende Rollen.
+
+GUT ZU WISSEN
+-------------
+- 10 Sekunden sind bei vielen Rollen das Minimum, das der Mod erlaubt.
+- Beim Rundenstart zählen die Knöpfe einmalig etwa 16 Sekunden herunter, egal was eingestellt ist.
+- Modifier (Lovers, Mini, Invert usw.) sind alle aus, damit sie die Tests nicht stören.
+- Vulture gewinnt nach 3 Leichen, dann endet die Runde.
+
+GEÄNDERTE WERTE
+===============
+Alles, was hier nicht steht, ist auf dem Standardwert.
+
+ALLGEMEIN
+---------
+Enable Role Draft                                  On                       (Standard Off)
+Max Amount Of Roles To Choose From                 15                       (Standard 5)
+Time For Selection                                 20                       (Standard 5)
+Show Picked Roles                                  On                       (Standard Off)
+Minimum Neutral Roles                              1                        (Standard 15)
+Maximum Neutral Roles                              3                        (Standard 15)
+Number Of Meetings (excluding Mayor meeting)       15                       (Standard 10)
+Finish Tasks Before Haunting Or Zooming Out        Off                      (Standard On)
+
+IMPOSTOR-ROLLEN
+---------------
+Alle Rollen in diesem Bereich: 50%
+Janitor Cooldown                                   10                       (Standard 30)
+Morphling Cooldown                                 10                       (Standard 30)
+Camouflager Cooldown                               10                       (Standard 30)
+Vampire Kill Delay                                 3                        (Standard 10)
+Vampire Cooldown                                   10                       (Standard 30)
+Eraser Cooldown                                    10                       (Standard 30)
+Eraser Can Erase Anyone                            On                       (Standard Off)
+Trickster Box Cooldown                             2,5                      (Standard 10)
+Trickster Lights Out Cooldown                      10                       (Standard 30)
+Trickster Lights Out Duration                      5                        (Standard 15)
+Cleaner Cooldown                                   10                       (Standard 30)
+Warlock Cooldown                                   10                       (Standard 30)
+Warlock Root Time                                  1                        (Standard 5)
+Duration After Which Bounty Changes                30                       (Standard 60)
+Additional Cooldown After Killing Others           0                        (Standard 20)
+Arrow Update Intervall                             2,5                      (Standard 15)
+Witch Spell Casting Cooldown                       10                       (Standard 30)
+Witch Additional Cooldown                          0                        (Standard 10)
+Trigger Both Cooldowns                             Off                      (Standard On)
+Ninja Mark Cooldown                                10                       (Standard 30)
+Bomb Destruction Time                              10                       (Standard 20)
+Bomb Cooldown                                      2,5                      (Standard 15)
+Blink Duration                                     10                       (Standard 20)
+Mark Location Cooldown                             2,5                      (Standard 20)
+Admin Table Cooldown                               2,5                      (Standard 20)
+Silhouette Visibility                              50%                      (Standard 0%)
+
+NEUTRALE ROLLEN
+---------------
+Alle Rollen in diesem Bereich: 50%
+Chance That The Guesser Is An Impostor             50%                      (Standard 0%)
+Guesser Number Of Shots                            15                       (Standard 2)
+Guesser Can Shoot Multiple Times Per Meeting       On                       (Standard Off)
+Arsonist Cooldown                                  2,5                      (Standard 12,5)
+Arsonist Douse Duration                            1                        (Standard 3)
+Jackal/Sidekick Kill Cooldown                      10                       (Standard 30)
+Jackal Create Sidekick Cooldown                    10                       (Standard 30)
+Jackal Can Create A Sidekick                       On                       (Standard Off)
+Sidekick Gets Promoted To Jackal On Jackal Death   On                       (Standard Off)
+Sidekick Can Kill                                  On                       (Standard Off)
+Vulture Cooldown                                   10                       (Standard 15)
+Number Of Corpses Needed To Be Eaten               3                        (Standard 4)
+Chance That The Lawyer Is Prosecutor               50%                      (Standard 0%)
+Lawyer/Prosecutor Knows Target Role                On                       (Standard Off)
+Pursuer Blank Cooldown                             5                        (Standard 30)
+Pursuer Number Of Blanks                           20                       (Standard 5)
+Thief Cooldown                                     5                        (Standard 30)
+
+CREW-ROLLEN
+-----------
+Alle Rollen in diesem Bereich: 50%
+Mayor Can See Vote Colors                          On                       (Standard Off)
+Completed Tasks Needed To See Vote Colors          0                        (Standard 5)
+Number Of Remote Meetings                          5                        (Standard 1)
+Mayor Can Choose Single Vote                       On (Until Meeting Ends)  (Standard Off)
+Number Of Sabotage Fixes                           3                        (Standard 1)
+Sheriff Cooldown                                   10                       (Standard 30)
+Sheriff Can Kill Neutrals                          On                       (Standard Off)
+Sheriff Has A Deputy                               50%                      (Standard 0%)
+Deputy Number Of Handcuffs                         10                       (Standard 3)
+Handcuff Cooldown                                  10                       (Standard 30)
+Handcuff Duration                                  5                        (Standard 15)
+Deputy Gets Promoted To Sheriff                    On (Immediately)         (Standard Off)
+Time Where Detective Reports Will Have Name        30                       (Standard 0)
+Time Where Detective Reports Will Have Color Type  60                       (Standard 20)
+Time Master Cooldown                               10                       (Standard 30)
+Time Master Shield Duration                        10                       (Standard 3)
+Shielded Player Sees Murder Attempt                On                       (Standard Off)
+Medic Sees Murder Attempt On Shielded Player       On                       (Standard Off)
+Initial Swap Charges                               5                        (Standard 1)
+Number Of Tasks Needed For Recharging              1                        (Standard 2)
+Hacker Cooldown                                    5                        (Standard 30)
+Max Mobile Gadget Charges                          30                       (Standard 5)
+Number Of Tasks Needed For Recharging              1                        (Standard 2)
+Cant Move During Mobile Gadget Duration            Off                      (Standard On)
+Tracker Update Intervall                           1                        (Standard 5)
+Corpses Tracking Cooldown                          5                        (Standard 30)
+Corpses Tracking Duration                          10                       (Standard 5)
+How Tracker Gets Target Location                   Arrow + Proximity        (Standard Arrow Only)
+Information Mode                                   Chat & Map               (Standard Chat)
+Spy Can Enter Vents                                On                       (Standard Off)
+Portalmaker Cooldown                               10                       (Standard 30)
+Use Portal Cooldown                                10                       (Standard 30)
+Portalmaker Log Only Shows Color Type              Off                      (Standard On)
+Security Guard Cooldown                            10                       (Standard 30)
+Security Guard Number Of Screws                    15                       (Standard 7)
+Number Of Screws Per Cam                           1                        (Standard 2)
+Gadget Max Charges                                 30                       (Standard 5)
+Number Of Tasks Needed For Recharging              1                        (Standard 3)
+Cant Move During Cam Duration                      Off                      (Standard On)
+Medium Questioning Cooldown                        5                        (Standard 30)
+Medium Questioning Duration                        1                        (Standard 3)
+Chance That The Answer Contains Additional Information 100%                     (Standard 0%)
+Trapper Cooldown                                   5                        (Standard 30)
+Max Traps Charges                                  15                       (Standard 5)
+Number Of Tasks Needed For Recharging              1                        (Standard 2)
+Trap Needed Trigger To Reveal                      2                        (Standard 3)
+Trap Duration                                      3                        (Standard 5)

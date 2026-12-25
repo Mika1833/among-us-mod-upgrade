@@ -1,0 +1,14 @@
+# Caddy holt und erneuert das HTTPS-Zertifikat von selbst.
+{$DOMAIN} {
+	@bot path /events /link /health
+	handle @bot {
+		reverse_proxy bot:3000
+	}
+	# Nur nötig, wenn der optionale Among-Us-Server läuft
+	handle /api/* {
+		reverse_proxy spielserver:22023
+	}
+	handle {
+		respond 404
+	}
+}

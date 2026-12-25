@@ -1,0 +1,2 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net6.0</TargetFramework><RollForward>Major</RollForward><CheckEolTargetFramework>false</CheckEolTargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable></PropertyGroup>
+<ItemGroup><Reference Include="../../../.werkstatt/rel/new/BepInEx/core/0Harmony.dll"/><Reference Include="../../../.werkstatt/rel/new/BepInEx/core/BepInEx.Core.dll"/><Reference Include="../../../.werkstatt/rel/new/BepInEx/core/Mono*.dll"/></ItemGroup></Project>

@@ -1,0 +1,19 @@
+# Gebautes und Heruntergeladenes, alles wiederherstellbar mit werkzeuge/einrichten.sh und werkzeuge/bau.sh
+.werkstatt/
+ausgabe/
+bin/
+obj/
+out/
+*.dll
+*.zip
+node_modules/
+__pycache__/
+# Zwischenbilder der Tiere, die fertigen liegen in tor-bugfix/bugfix/quellcode
+werkzeuge/haustiere/**/*.png
+# Geheimes
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+daten/

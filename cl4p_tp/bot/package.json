@@ -1,0 +1,20 @@
+{
+  "name": "cl4p_tp",
+  "version": "1.0.0",
+  "description": "Death to all stairs",
+  "private": true,
+  "type": "commonjs",
+  "main": "src/bot.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/bot.js",
+    "test": "node --test"
+  },
+  "author": "Mika1833",
+  "license": "ISC",
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  }
+}

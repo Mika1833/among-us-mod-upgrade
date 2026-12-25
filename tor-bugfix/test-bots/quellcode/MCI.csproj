@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <AssemblyName>MCI-TestBots-TOR</AssemblyName>
+    <RootNamespace>MCI</RootNamespace>
+    <Version>1.0.8</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NoWarn>CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.735" />
+  </ItemGroup>
+  <!-- Bauen: dotnet build -c Release -p:InteropDir="<Among Us>/BepInEx/interop" -->
+  <ItemGroup>
+    <Reference Include="$(InteropDir)/*.dll" Private="false" />
+  </ItemGroup>
+</Project>

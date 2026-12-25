@@ -1,0 +1,47 @@
+name: cl4p_tp
+
+services:
+  bot:
+    build: ./bot
+    restart: unless-stopped
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN:?BOT_TOKEN fehlt in .env}
+      GUILD_ID: ${GUILD_ID:?GUILD_ID fehlt in .env}
+      PLUGIN_SECRET: ${PLUGIN_SECRET:?PLUGIN_SECRET fehlt in .env}
+    volumes:
+      - bot_daten:/daten
+    # Kein "ports": Von außen geht es nur über Caddy.
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN fehlt in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_daten:/data
+
+  # Optionaler Among-Us-Server. Startet nur, wenn in .env COMPOSE_PROFILES=spielserver steht.
+  spielserver:
+    # Entwicklungsstand vom 14.12.2026: Die letzte feste Version (1.10.10) kennt Among Us 19.1 noch nicht.
+    image: aeonlucid/impostor:nightly@sha256:1b5250b8756cf7c67c6d7a163fe17d02d691a2a020b68be0767e15d501daee8b
+    profiles: ["spielserver"]
+    restart: unless-stopped
+    environment:
+      IMPOSTOR_Server__PublicIp: ${DOMAIN}
+      # The Other Roles schickt eigene Nachrichten, lässt andere Rollen in Schächte und hat mehr Farben.
+      # Der Cheat-Schutz würde dafür Spieler rauswerfen, darum sind genau diese Prüfungen aus.
+      IMPOSTOR_AntiCheat__ForbidProtocolExtensions: "false"
+      IMPOSTOR_AntiCheat__EnableRoleChecks: "false"
+      IMPOSTOR_AntiCheat__EnableColorLimitChecks: "false"
+      # Schlägt doch einmal eine Prüfung an, darf der Spieler wieder beitreten.
+      IMPOSTOR_AntiCheat__BanIpFromGame: "false"
+    ports:
+      - "22023:22023/udp"
+
+volumes:
+  bot_daten:
+  caddy_daten:

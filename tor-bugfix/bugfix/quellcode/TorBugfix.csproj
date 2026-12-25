@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <AssemblyName>TorBugfix</AssemblyName>
+    <RootNamespace>TorBugfix</RootNamespace>
+    <Version>1.8.6</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.735" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Zerberus.png" LogicalName="Zerberus.png" />
+    <EmbeddedResource Include="Katze.png" LogicalName="Katze.png" />
+    <EmbeddedResource Include="Helferlein.png" LogicalName="Helferlein.png" />
+    <EmbeddedResource Include="Maus.png" LogicalName="Maus.png" />
+    <EmbeddedResource Include="Ratte.png" LogicalName="Ratte.png" />
+    <EmbeddedResource Include="Quader.png" LogicalName="Quader.png" />
+    <EmbeddedResource Include="Eule.png" LogicalName="Eule.png" />
+    <EmbeddedResource Include="Maulwurf.png" LogicalName="Maulwurf.png" />
+    <EmbeddedResource Include="Guerteltier.png" LogicalName="Guerteltier.png" />
+    <EmbeddedResource Include="Wildschwein.png" LogicalName="Wildschwein.png" />
+    <EmbeddedResource Include="Einsiedlerkrebs.png" LogicalName="Einsiedlerkrebs.png" />
+    <EmbeddedResource Include="Frosch.png" LogicalName="Frosch.png" />
+    <EmbeddedResource Include="FroschFest.png" LogicalName="FroschFest.png" />
+    <EmbeddedResource Include="Phoenix.png" LogicalName="Phoenix.png" />
+    <EmbeddedResource Include="Symbole.png" LogicalName="Symbole.png" />
+  </ItemGroup>
+  <!-- Bauen: dotnet build -c Release -p:InteropDir="<Among Us>/BepInEx/interop" -->
+  <ItemGroup>
+    <Reference Include="$(InteropDir)/*.dll" Private="false" />
+  </ItemGroup>
+</Project>
