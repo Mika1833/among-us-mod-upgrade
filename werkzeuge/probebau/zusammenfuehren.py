@@ -1,0 +1,47 @@
+"""Legt den Bugfix in eine Kopie des Quellcodes von The Other Roles 4.8.1. Aufruf: zusammenfuehren.py <TOR-Kopie> <Bugfix-Quellcode>"""
+import glob,os,re,shutil,sys
+Z,Q=sys.argv[1]+'/TheOtherRoles/',sys.argv[2]
+FASSUNG='4.9.0'
+def tausche(s,a,b):
+    assert s.count(a)==1,a
+    return s.replace(a,b)
+def lies(f): return open(f,encoding='utf-8-sig').read().replace('\r\n','\n')
+def schreib(f,s): open(f,'w',encoding='utf-8').write(s)
+
+# Projekt: Pakete aus gesperrten Quellen durch vorhandene DLLs ersetzen.
+f=Z+'TheOtherRoles.csproj'; s=lies(f)
+s=re.sub(r'\s*<PackageReference Include="(AmongUs\.GameLibs\.Steam|BepInEx\.IL2CPP\.MSBuild|Reactor)"[^>]*/>','',s)
+s=tausche(s,'<RestorePackagesWithLockFile>true','<RestorePackagesWithLockFile>false')
+s=tausche(s,'<Folder Include="Players\\" />','<Reference Include="$(InteropDir)/*.dll" Private="false" />\n\t  <Reference Include="$(ReactorDll)" Private="false" />')
+s=tausche(s,'<Version>4.8.1</Version>',f'<Version>{FASSUNG}</Version>')
+s=tausche(s,'<EmbeddedResource Include="Resources\\**" />','<EmbeddedResource Include="Resources\\**" />\n        <EmbeddedResource Include="Bugfix\\Bilder\\*.png" LogicalName="%(Filename)%(Extension)" />')
+schreib(f,s); os.remove(Z+'packages.lock.json'); shutil.copy(Q+'/nuget.config',sys.argv[1]+'/nuget.config')
+
+# Start: Der Bugfix läuft am Ende von Load, wie vorher als eigene Mod danach.
+f=Z+'Main.cs'; s=lies(f); x='            TheOtherRolesPlugin.Logger.LogInfo("Loading TOR completed!");\n'
+s=tausche(s,x,x+'''            // Eigenes Protokoll, damit die Zeilen des Bugfixes in der LogOutput.log weiter erkennbar sind.
+            try {
+                TorBugfix.Plugin.Start(BepInEx.Logging.Logger.CreateLogSource("TOR-Bugfix"));
+            } catch (Exception e) {
+                Logger.LogError($"Bugfix: {e}");
+            }
+''')
+schreib(f,tausche(s,'VersionString = "4.8.1"',f'VersionString = "{FASSUNG}"'))
+
+# Bugfix-Quellcode: Das Projekt von TOR kennt keine automatischen usings.
+os.makedirs(Z+'Bugfix/Bilder')
+for f in glob.glob(Q+'/*.png'): shutil.copy(f,Z+'Bugfix/Bilder')
+for f in glob.glob(Q+'/*.cs'):
+    s=lies(f); da=set(re.findall(r'^using [\w.]+;$',s,re.M))
+    kopf=['using '+n+';' for n in ('System','System.Collections.Generic','System.IO','System.Linq','System.Net.Http','System.Threading','System.Threading.Tasks')]
+    s='#nullable enable\n'+''.join(k+'\n' for k in kopf if k not in da)+s
+    if os.path.basename(f)=='Plugin.cs':
+        s=s[:s.index('[BepInPlugin(')]+'public static class Plugin\n{\n'+s[s.index('    // So lange wartet'):]
+        s=s[:s.index('    public override void Load()')]+'''    internal static void Start(ManualLogSource log)
+    {
+        _log = log;
+        var asm = typeof(Plugin).Assembly;
+'''+s[s.index('        var draft = asm.GetType('):]
+        c=s.index('    // Scheitert eine dieser')
+        s=re.sub(r', Log\)',', log)',re.sub(r'\bLog\.LogInfo','log.LogInfo',s[:c]))+s[c:]
+    schreib(Z+'Bugfix/'+os.path.basename(f),s)
