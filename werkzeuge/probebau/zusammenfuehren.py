@@ -47,3 +47,20 @@ for f in glob.glob(Q+'/*.cs'):
         c=s.index('    // Scheitert eine dieser')
         s=re.sub(r', Log\)',', log)',re.sub(r'\bLog\.LogInfo','log.LogInfo',s[:c]))+s[c:]
     schreib(Z+'Bugfix/'+os.path.basename(f),s)
+
+# Startbildschirm: eigene Figuren und Texte. Nur in der gemeinsamen Mod, nicht in TorBugfix.dll.
+E=os.path.dirname(os.path.abspath(__file__))+'/extra/'
+s=lies(E+'Startbild.cs'); schreib(Z+'Bugfix/Startbild.cs','#nullable enable\n'+''.join(k+'\n' for k in kopf)+s); shutil.copy(E+'Startbild.png',Z+'Bugfix/Bilder')
+f=Z+'Bugfix/Plugin.cs'; s=lies(f)
+schreib(f,tausche(s,'        Versuche("Hüte",','        Versuche("Startbild", () => Startbild.Patch(harmony, log));\n        Versuche("Hüte",'))
+f=Z+'Patches/CredentialsPatch.cs'; s=lies(f)
+s=tausche(s,'Design by <color=#FCCE03FF>Bavari</color>";','Design by <color=#FCCE03FF>Bavari</color>\nErweitert von <color=#FF8D1CFF>Mika</color>";')
+s=tausche(s,'"-BETA" : "")}\\n<size=30f%>',f'"-BETA" : "")}} <size=75%><color=#BBBBBBFF>mit Bugfix {BUGFIX}</color></size>\\n<size=30f%>')
+s=tausche(s,'Vector3.down * 1.25f','Vector3.down * 1.37f'); s=tausche(s,'Vector3.down * 2.25f','Vector3.down * 2.37f')
+SPRUECHE=['Dutzende Fehler gejagt, 13 Haustiere adoptiert. Cerby hat alle drei Köpfe dafür gebraucht!',
+ 'Professor hat den Code gelesen. Zweimal. Mit Kopfdrehung.',
+ 'Pauli hat noch einen Bug ausgegraben. Wir haben ihn wieder zugeschüttet.',
+ 'Ashley ist abgestürzt und neu gestartet. Das gehört so.',
+ 'Brie schwört, der Käse war schon weg.']
+s=tausche(s,'motds = new List<string>();','motds = new List<string> {\n'+''.join(f'                "{x}",\n' for x in SPRUECHE)+'            };')
+schreib(f,s)
