@@ -10,6 +10,8 @@ Fix-Mod für The Other Roles 4.8.1 (Among Us 2026.12.1), Test-Bots und der Disco
 | `werkzeuge/haustiere` | Zeichenvorlagen der Tiere |
 | `werkzeuge/doku` | erzeugt Testplan, Änderungsliste und Durchgangs-Codes |
 | `werkzeuge/pruefung` | Prüfprogramme für den Bau |
+| `werkzeuge/skill` | Claude-Skill „uebergabe“ |
+| `uebergaben` | Einstieg für neue Chats, eine Datei je Thema |
 
 ## Bauen
 Braucht Linux, .NET-SDK 10, Python 3 mit Pillow, Node mit Playwright, git, curl, zip und unzip.
