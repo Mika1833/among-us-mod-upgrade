@@ -27,6 +27,12 @@
     <EmbeddedResource Include="Frosch.png" LogicalName="Frosch.png" />
     <EmbeddedResource Include="FroschFest.png" LogicalName="FroschFest.png" />
     <EmbeddedResource Include="Phoenix.png" LogicalName="Phoenix.png" />
+    <EmbeddedResource Include="Glitch.png" LogicalName="Glitch.png" />
+    <EmbeddedResource Include="GlitchFest.png" LogicalName="GlitchFest.png" />
+    <EmbeddedResource Include="Orbit.png" LogicalName="Orbit.png" />
+    <EmbeddedResource Include="Flimmer.png" LogicalName="Flimmer.png" />
+    <EmbeddedResource Include="Duplex.png" LogicalName="Duplex.png" />
+    <EmbeddedResource Include="StrawberryPi.png" LogicalName="StrawberryPi.png" />
     <EmbeddedResource Include="Symbole.png" LogicalName="Symbole.png" />
   </ItemGroup>
   <!-- Bauen: dotnet build -c Release -p:InteropDir="<Among Us>/BepInEx/interop" -->

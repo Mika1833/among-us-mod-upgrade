@@ -46,6 +46,36 @@ internal static class Farbbild
         return ziel.ToArray();
     }
 
+    /// <summary>
+    /// Die Gegenfarbe auf dem Farbkreis, kräftig und gut lesbar, dazu ein dunklerer Ton als Schatten.
+    /// Weiß, Grau und Schwarz haben keine, dafür gibt es ein festes Grün.
+    /// </summary>
+    internal static ((byte R, byte G, byte B) Koerper, (byte R, byte G, byte B) Schatten) Gegenfarbe((byte R, byte G, byte B) farbe)
+    {
+        float r = farbe.R / 255f, g = farbe.G / 255f, b = farbe.B / 255f;
+        float hoch = Math.Max(r, Math.Max(g, b)), tief = Math.Min(r, Math.Min(g, b)), weite = hoch - tief, hell = (hoch + tief) / 2f;
+        var kraft = weite == 0f ? 0f : weite / (1f - Math.Abs(2f * hell - 1f));
+        if (kraft < 0.35f || hell > 0.85f) return ((0x8B, 0xE0, 0x4E), (0x4F, 0x9E, 0x35));
+        var ton = hoch == r ? (g - b) / weite : hoch == g ? 2f + (b - r) / weite : 4f + (r - g) / weite;
+        ton = (ton + 9f) % 6f;
+        return (Ton(ton, 0.6f), Ton(ton, 0.38f));
+    }
+
+    // Farbton von 0 bis 6 bei fester Sättigung
+    private static (byte R, byte G, byte B) Ton(float ton, float hell)
+    {
+        const float kraft = 0.8f;
+        var weite = (1f - Math.Abs(2f * hell - 1f)) * kraft;
+        var mittel = weite * (1f - Math.Abs(ton % 2f - 1f));
+        var (r, g, b) = (int)ton switch
+        {
+            0 => (weite, mittel, 0f), 1 => (mittel, weite, 0f), 2 => (0f, weite, mittel),
+            3 => (0f, mittel, weite), 4 => (mittel, 0f, weite), _ => (weite, 0f, mittel),
+        };
+        byte Zahl(float wert) => (byte)Math.Round((wert + hell - weite / 2f) * 255f);
+        return (Zahl(r), Zahl(g), Zahl(b));
+    }
+
     // Kopf und Bildgröße gehen unverändert nach vorn in das neue Bild.
     private static (int Breite, byte[] Punkte) Auspacken(byte[] png, Stream? kopf)
     {

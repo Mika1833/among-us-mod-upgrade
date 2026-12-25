@@ -22,7 +22,7 @@ internal static class Haustier
         internal string Kennung = "", Name = "", Datei = "";
         // Zweites Bild mit Teilen, die trotz Spielerfarbe ihre eigene Farbe behalten
         internal string? Fest;
-        internal float Groesse, Tempo = 14f;
+        internal float Groesse, Tempo = 14f, Stehtempo = 5f;
         internal int[] Stehen = Ruhe(5);
         internal readonly int[] Laufen = { 8, 9, 10, 11, 12, 13, 14, 15 }, Streicheln = { 16, 17, 18, 19, 20, 21, 22, 23 };
         internal readonly int[] Trauern = { 24, 25 }, Erschrecken = { 26, 27 };
@@ -40,6 +40,8 @@ internal static class Haustier
         internal int Hoch = Hoehe;
         // Gezeichnet in Signalfarben, siehe Farbbild. Im Spiel in der Farbe des Besitzers.
         internal bool Spielerfarbe;
+        // Statt der Farbe des Besitzers deren Gegenfarbe, siehe Farbbild
+        internal bool Gegenfarbe;
         internal PetData? Eintrag;
         internal Sprite? Symbol;
         internal Bounds SymbolGroesse;
@@ -67,6 +69,8 @@ internal static class Haustier
     private static int[] Ruhe(int blinzeln) =>
         Enumerable.Range(0, 24).Select(i => i % 8 == blinzeln && i >= 8 ? blinzeln - 1 : i % 8).ToArray();
 
+    private static readonly int[] Durchgehend = { 0, 1, 2, 3, 4, 5, 6, 7 };
+
     private const string Vorsilbe = "pet_tor_";
 
     private static readonly Art[] Arten =
@@ -86,6 +90,12 @@ internal static class Haustier
         Neu("Einsiedlerkrebs", "Shelldon", 1f, Ruhe(6)),
         Kermy(),
         Ashley(),
+        Glitch(),
+        // Orbit, Flimmer und Duplex laufen im Stehen glatt durch, ein übersprungenes Bild fiele bei ihnen auf.
+        Neu("Orbit", "Orbit", 1.05f, Durchgehend, 8f),
+        Flimmer(),
+        Neu("Duplex", "Duplex", 1.1f, Durchgehend, 9f),
+        Neu("StrawberryPi", "Strawberry Pi", 0.9f),
     };
 
     private static Art Neu(string datei, string name, float groesse, int[]? stehen = null, float tempo = 14f, bool spielerfarbe = false) => new()
@@ -149,6 +159,30 @@ internal static class Haustier
             44, 45, 46, 47, 47, 48, 49, 49, 49, 49, 49, 50, 51, 52, 53, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63,
         };
         (art.Fruehestens, art.Spaetestens) = (20f, 30f);
+        return art;
+    }
+
+    // Trägt die Gegenfarbe seines Besitzers und stürzt ab und zu ab: erstarrt, Bildfehler, blauer Bildschirm, Neustart
+    private static Art Glitch()
+    {
+        var art = Neu("Glitch", "Glitch", 0.95f, Ruhe(5), 12f, true);
+        art.Gegenfarbe = true;
+        art.Fest = "GlitchFest.png";
+        art.Zeilen = 6;
+        art.KunststueckTempo = 9f;
+        art.Besonderes = new[]
+        {
+            28, 28, 28, 28, 28, 28, 28, 29, 28, 30, 31, 33, 32, 33, 34, 34, 34, 34, 34, 33, 34, 34, 34, 33, 34, 34, 34, 34, 34, 34, 34, 34, 33, 33,
+            35, 36, 36, 37, 38, 38, 38, 39, 40, 40, 40, 40, 41, 41, 26, 26, 26, 16, 16, 17, 17, 16, 16,
+        };
+        (art.Fruehestens, art.Spaetestens) = (20f, 30f);
+        return art;
+    }
+
+    private static Art Flimmer()
+    {
+        var art = Neu("Flimmer", "Flimmer", 1f, Durchgehend, 12f);
+        art.Stehtempo = 9f;
         return art;
     }
 
@@ -472,7 +506,7 @@ internal static class Haustier
             : Ist(clip, tier.petClip) ? art.Streicheln
             : Ist(clip, tier.scaredClip) ? art.Erschrecken
             : art.Stehen;
-        var proSekunde = folge == art.Laufen ? art.Tempo : folge == art.Streicheln ? 10f : folge == art.Erschrecken ? 8f : folge == art.Trauern ? 1f : 5f;
+        var proSekunde = folge == art.Laufen ? art.Tempo : folge == art.Streicheln ? 10f : folge == art.Erschrecken ? 8f : folge == art.Trauern ? 1f : art.Stehtempo;
         teile[0].sprite = bilder[Zwischenbild(art, nummer, folge) ?? Kunstbild(art, nummer, folge) ?? folge[(int)(Time.time * proSekunde) % folge.Length]];
         for (var i = 1; i < teile.Length; i++)
             if (teile[i]) teile[i].sprite = null;
@@ -577,6 +611,7 @@ internal static class Haustier
 
         // Farben hier schon lesen, der Hintergrund darf nichts vom Spiel anfassen.
         var (k, s) = ((koerper.r, koerper.g, koerper.b), (schatten.r, schatten.g, schatten.b));
+        if (art.Gegenfarbe) (k, s) = Farbbild.Gegenfarbe(k);
         return Task.Run(() => Farbbild.Einfaerben(Datei(art.Datei), k, s, art.Fest == null ? null : Datei(art.Fest)));
     }
 
@@ -650,6 +685,6 @@ internal static class Haustier
         if (satz != Grundfarbe) return Bogen(art, satz) is { } bogen ? Bild(bogen, art.Datei, art.Zeilen, Hoehe, 0, anker, proEinheit) : null;
         // Eigener kleiner Bogen mit allen Tieren, damit das Menü nicht jeden großen laden muss
         if (!_symbole) _symbole = Textur(Datei("Symbole.png"), "Symbole.png");
-        return Bild(_symbole!, "Symbole.png", 2, Hoehe, Array.IndexOf(Arten, art), anker, proEinheit);
+        return Bild(_symbole!, "Symbole.png", 3, Hoehe, Array.IndexOf(Arten, art), anker, proEinheit);
     }
 }

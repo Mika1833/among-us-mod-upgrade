@@ -6,7 +6,7 @@ FLUG={'Eule','Phoenix'} # 264 statt 224 hoch, siehe Flughoehe in Haustier.cs
 z=[]
 for f in sorted(glob.glob(Q+'*.png')):
     n=os.path.basename(f)[:-4]; h=264 if n in FLUG else 224
-    if n=='FroschFest': continue # gehört zu Frosch, gleicher Umriss
+    if n in('FroschFest','GlitchFest'): continue # gehören zu Frosch und Glitch, gleicher Umriss
     a=Image.open(f).convert('RGBA').getchannel('A').point(lambda v:255 if v else 0)
     assert a.width==7*288 and a.height%h==0,(n,a.size)
     r=[288,h,288,h]
