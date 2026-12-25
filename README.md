@@ -4,7 +4,7 @@ Fix-Mod für The Other Roles 4.8.1 (Among Us 2026.12.1), Test-Bots und der Disco
 
 | Ordner | Inhalt |
 |---|---|
-| `tor-bugfix/bugfix` | TorBugfix, aktuell **1.8.6**: Quellcode, fertige Tierbilder, Anleitung |
+| `tor-bugfix/bugfix` | TorBugfix, aktuell **1.8.7**: Quellcode, fertige Tierbilder, Anleitung |
 | `tor-bugfix/test-bots` | Test-Bots zum Alleinspielen und die Testeinstellungen |
 | `cl4p_tp` | Discord-Bot, Server-Aufbau und Statistik-Mod (zurückgestellt) |
 | `werkzeuge/haustiere` | Zeichenvorlagen der Tiere |
@@ -30,7 +30,7 @@ In `werkzeuge/haustiere`: `python3 neu4/bau.py [stil nager eule grab drei frosch
 `neu4/bau.py` ändert die Vorlagen aus `end/`, deshalb Änderungen dort eintragen und nicht in den erzeugten `neu4/*.js`. Für die acht Tiere stehen Änderungen in `neu5/bau.py`.
 
 ## Stand
-- Alle sieben Offline-Durchgänge sind mit 1.7.0 bestanden. 1.8.6 ist offline bestätigt, online ist noch nichts getestet.
+- Alle sieben Offline-Durchgänge sind mit 1.7.0 bestanden. 1.8.6 ist offline bestätigt. 1.8.7 mit acht neu gezeichneten Tieren ist gebaut, aber noch nicht im Spiel getestet. Online ist noch nichts getestet.
 - Alles, was nur online geht, ist offen. Online brauchen alle dieselbe `TorBugfix.dll`.
 - Geprüft wird gegen die Schnittstellen von 2026.9.29, neuere gibt es bisher nicht öffentlich.
 
