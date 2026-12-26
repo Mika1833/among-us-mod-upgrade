@@ -18,6 +18,7 @@ internal static class BahnWlan
     // Beginn der Pause, -1 solange sie noch aussteht
     private static float _beginn = -1f;
     private static bool _haengt;
+    private static SpriteRenderer? _lok;
 
     internal static void Patch(Harmony harmony, ManualLogSource log)
     {
@@ -48,11 +49,43 @@ internal static class BahnWlan
             }
 
             if (grund && AssetLoader.Passend("wifionice_bg", grund!.sprite) is { } bild) grund.sprite = bild;
+            LokAnhaengen(__instance.Runner);
         }
         catch (Exception e)
         {
             _log.LogError($"Bahn: WLAN-Hintergrund: {e}");
         }
+    }
+
+    // Die Dampflok hängt an der laufenden Figur und fährt deshalb genau dort, wo das Spiel die Figur laufen lässt.
+    // Die Figur selbst wird unsichtbar. Ihr Bild auszutauschen ginge nicht, ihre Animation setzt es ständig neu.
+    private static void LokAnhaengen(SpriteRenderer figur)
+    {
+        _lok = null;
+        if (!figur || !figur.sprite) return;
+        var platz = figur.sprite.bounds;
+        var ding = new GameObject("BahnLok") { layer = figur.gameObject.layer };
+        ding.transform.SetParent(figur.transform, false);
+        var lok = ding.AddComponent<SpriteRenderer>();
+        lok.sprite = AssetLoader.Bild("lok_0");
+        lok.flipX = figur.flipX;
+        lok.maskInteraction = figur.maskInteraction;
+        lok.sortingLayerID = figur.sortingLayerID;
+        lok.sortingOrder = figur.sortingOrder;
+        // Etwas höher als die Figur, wegen des Dampfs, und mit den Rädern auf dem Boden
+        var hoch = platz.size.y * 1.5f;
+        ding.transform.localScale = Vector3.one * (hoch / lok.sprite.bounds.size.y);
+        ding.transform.localPosition = new Vector3(platz.center.x, platz.min.y + hoch / 2f, -0.01f);
+        figur.enabled = false;
+        _lok = lok;
+    }
+
+    private static void LokBewegen(SpriteRenderer figur)
+    {
+        if (!_lok || !figur) return;
+        figur.enabled = false;
+        // Bei der Störung steht sie.
+        if (!_haengt) _lok!.sprite = AssetLoader.Bild("lok_" + (int)(Time.time * 10f) % 4);
     }
 
     private static bool FortschrittVorher(Il2CppObjectBase __instance, ref bool __result)
@@ -61,6 +94,7 @@ internal static class BahnWlan
         try
         {
             var spiel = (ProcessDataMinigame)Plugin.Lies(__instance, "__4__this")!;
+            LokBewegen(spiel.Runner);
             if ((int)Plugin.Lies(__instance, "__1__state")! == 0)
             {
                 _haengt = false;

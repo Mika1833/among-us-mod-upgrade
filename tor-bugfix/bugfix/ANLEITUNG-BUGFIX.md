@@ -1,4 +1,4 @@
-# Bugfix für The Other Roles 4.8.1 (Fassung 1.9.1)
+# Bugfix für The Other Roles 4.8.1 (Fassung 1.9.2)
 
 Im Port 4.8.1 startet die Rollenwahl (Role Draft) nicht, und alle bleiben ohne Rolle. Diese kleine Zusatz-Mod startet
 sie wieder. Dazu behebt sie weitere Stellen:
@@ -83,15 +83,15 @@ Neu in 1.8.9, sieben neue Haustiere:
 - **Argus:** Eine Stahlkugel mit rotem Auge. Sie leuchtet beim Streicheln grün und tastet ab und zu den Boden ab
 
 
-Neu in 1.9.0 und 1.9.1, Mira HQ im Bahn-Look (noch nicht vollständig im Spiel getestet):
+Neu in 1.9.0 bis 1.9.2, Mira HQ im Bahn-Look (noch nicht vollständig im Spiel getestet):
 
-- **Karte:** Schächte mit Schild „WC defekt“, Notbremse statt Notfallknopf mit Gong, Zugfenster im Gang
-- **Process Data:** wird zum WIFIonICE-Login und hängt bei 98 % drei Sekunden lang fest
+- **Karte:** Schächte mit Schild „Lüftung defekt“, Notbremse statt Notfallknopf mit Gong, Zugfenster im Gang
+- **Process Data:** wird zum WIFIonICE-Login und hängt bei 98 % drei Sekunden lang fest, statt der Figur fährt eine Dampflok mit Schaffner
 - **Enter ID Code:** Handy-Ticket mit der Maus in den Scanner ziehen und 1,5 Sekunden ruhig halten
 - **Prime Shields:** Prüfplaketten statt Sechsecke, erst rot, dann grün
-- **Funkraum:** Mit dem Knopf „Verspätung ansagen“ hören alle den Gong und lesen den Grund. Zählt nicht als Aufgabe.
+- **Funkraum:** Mit dem Knopf „Verspätung ansagen“ hören alle den Gong und sehen eine Bahnsteiganzeige mit Lauftext. Zählt nicht als Aufgabe.
 
-Alle Mitspieler brauchen 1.9.1.
+Alle Mitspieler brauchen 1.9.2.
 
 Neu in 1.8.8:
 

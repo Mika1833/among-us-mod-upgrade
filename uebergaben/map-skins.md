@@ -22,5 +22,7 @@
 - `bau.sh` nutzt verkleinerte Unity-Schnittstellen. Fehlt eine Unity-Funktion, gibt es die vollständigen beim Probebau (`.werkstatt/interop-voll`).
 - Alle Chats bauen dieselbe DLL. Vorher `git pull`, nie gleichzeitig mit „TOR – Tiere & Kostüme“. Fertige Fassungen und Zips macht „TOR – Tests & Pakete“.
 - Submerged ist eine eigene Mod und nicht Teil davon, siehe `voicechat-submerged.md`.
-**Erster Test (1.9.0):** Ticketscanner und Notbremse laufen im Spiel. Falsch waren Fenster (Wandsuche traf Raumflächen), Schächte (blieben normal) und das sichtbare alte Tastenfeld, in 1.9.1 geändert, noch nicht bestätigt. „Process Data“, „Prime Shields“ und die Durchsage sind noch ungesehen.
-**Nächster Schritt:** 1.9.1 testen lassen. Die Mod schreibt auf Mira `BepInEx/Bahn-Karte.txt` mit Räumen, Bildern, Wänden und Wegen. Damit Fenster und weitere Deko gezielt setzen, danach `Aufschreiben` in `BahnFenster.cs` entfernen. Test-Einstellungen: `tor-bugfix/test-bots/TEST-MIRA-BAHN-CODE.txt`.
+**Im Spiel bestätigt (1.9.1):** Schachtbilder, Notbremse, „Process Data“, Ticketscanner und Durchsage mit Gong.
+**Neu in 1.9.2, noch nicht bestätigt:** Dampflok mit Schaffner statt der laufenden Figur, Schild „Lüftung defekt“, Durchsage als Bahnsteiganzeige mit Lauftext, lockerere Regel für Fenster. „Prime Shields“ hat noch niemand gesehen.
+**Offen:** In 1.9.1 gab es gar keine Fenster, in 1.9.0 hingen sie wahllos. Die Zeile „Fenster. Felder:“ in der `LogOutput.log` zeigt, woran es scheitert.
+**Nächster Schritt:** `BepInEx/Bahn-Karte.txt` der Person holen (Räume, Bilder, Wände und Wege, schreibt die Mod auf Mira) und die Fenster an feste Stellen setzen. Danach Suche und `Aufschreiben` in `BahnFenster.cs` entfernen. Test-Einstellungen: `tor-bugfix/test-bots/TEST-MIRA-BAHN-CODE.txt`.

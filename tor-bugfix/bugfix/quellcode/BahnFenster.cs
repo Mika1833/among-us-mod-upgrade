@@ -26,17 +26,25 @@ internal static class BahnFenster
         var wege = Begehbar(karte);
         var gaenge = karte.GetComponentsInChildren<PlainShipRoom>().Where(r => r.RoomId == SystemTypes.Hallway && r.roomArea).ToList();
         // Kleine Bilder wie Poster, Lampen, Pflanzen und Konsolen. Große sind Böden und Wände.
-        var belegt = karte.GetComponentsInChildren<SpriteRenderer>().Where(m => m.enabled && m.sprite).Select(m => m.bounds).Where(b => b.size.x < 2.5f && b.size.y < 2.5f).ToList();
+        var belegt = karte.GetComponentsInChildren<SpriteRenderer>().Where(m => m.enabled && m.sprite).Select(m => m.bounds).Where(b => b.size.x is > 0.15f and < 2.5f && b.size.y is > 0.15f and < 2.5f).ToList();
 
         var orte = new List<Vector2>();
+        int imGang = 0, gerade = 0, behaengt = 0;
         foreach (var (x, y) in wege.OrderBy(f => f.Y).ThenBy(f => f.X))
         {
             var fuss = new Vector2(x * Raster, y * Raster);
             if (!gaenge.Any(r => r.roomArea.OverlapPoint(fuss))) continue;
+            imGang++;
             if (GeradeWand(fuss, breit / 2f + 0.05f) is not { } kante) continue;
+            gerade++;
             var mitte = new Vector2(fuss.x, kante + UeberKante);
             if (orte.Any(o => Vector2.Distance(o, mitte) < Abstand)) continue;
-            if (belegt.Any(b => Mathf.Abs(b.center.x - mitte.x) < b.extents.x + breit / 2f && Mathf.Abs(b.center.y - mitte.y) < b.extents.y + Hoch / 2f)) continue;
+            // Berühren ist erlaubt, nur was mit seiner Mitte hinter dem Fenster läge, soll sichtbar bleiben.
+            if (belegt.Any(b => Mathf.Abs(b.center.x - mitte.x) < breit / 2f + 0.1f && Mathf.Abs(b.center.y - mitte.y) < Hoch / 2f + 0.1f))
+            {
+                behaengt++;
+                continue;
+            }
 
             orte.Add(mitte);
             var fenster = new GameObject("BahnFenster") { layer = karte.gameObject.layer };
@@ -47,7 +55,7 @@ internal static class BahnFenster
             fenster.AddComponent<SpriteRenderer>().sprite = bild;
         }
 
-        log.LogInfo($"Bahn: {orte.Count} Fenster, {wege.Count} Felder begehbar, {uhr.ElapsedMilliseconds} ms");
+        log.LogInfo($"Bahn: {orte.Count} Fenster. Felder: {wege.Count} begehbar, {imGang} davon in {gaenge.Count} Gängen, {gerade} an gerader Wand, {behaengt} verdeckt. {uhr.ElapsedMilliseconds} ms");
         try
         {
             Aufschreiben(karte, wege, orte, log);

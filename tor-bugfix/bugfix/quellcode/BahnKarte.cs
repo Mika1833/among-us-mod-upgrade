@@ -86,7 +86,7 @@ internal static class BahnKarte
         {
             var maler = schacht.myRend ? schacht.myRend : schacht.GetComponent<SpriteRenderer>();
             if (!maler) maler = schacht.GetComponentInChildren<SpriteRenderer>(true);
-            if (maler && AssetLoader.Passend("wc_defekt", maler.sprite) is { } bild) Schaechte.Add((schacht, maler, bild));
+            if (maler && AssetLoader.Passend("lueftung_defekt", maler.sprite) is { } bild) Schaechte.Add((schacht, maler, bild));
         }
 
         _log.LogInfo($"Bahn: {Schaechte.Count} Schächte umgestaltet");
