@@ -1,0 +1,55 @@
+Among Us mit The Other Roles 4.8.1 und TorBugfix @FASSUNG@
+======================================================
+
+Du brauchst: Among Us auf einem Windows-PC, Spielfassung 2026.12.1, über Steam oder Epic Games.
+Sonst nichts. Die Mod und der Bugfix sind schon in diesem Paket.
+
+INSTALLIEREN MIT STEAM
+1. In Steam: Rechtsklick auf Among Us > Verwalten > Lokale Dateien durchsuchen.
+   Es öffnet sich der Ordner "Among Us".
+2. Geh eine Ebene höher und kopiere den ganzen Ordner "Among Us" an einen anderen Ort,
+   zum Beispiel nach C:\Spiele\Among Us TOR
+   So bleibt dein normales Spiel unverändert.
+3. Entpacke den ganzen Inhalt dieser Zip-Datei in die Kopie.
+   Richtig ist: Der Ordner "BepInEx" und die Datei "winhttp.dll" liegen direkt neben "Among Us.exe".
+4. Steam starten und angemeldet lassen. Dann in der Kopie "Among Us.exe" doppelklicken.
+   Nicht über Steam starten, das wäre das normale Spiel ohne Mod.
+5. Der erste Start dauert mehrere Minuten. Bitte warten und das Fenster nicht schließen.
+
+INSTALLIEREN MIT EPIC GAMES
+Mit Epic haben wir das Paket noch nicht getestet. Probiere es bitte ein paar Tage vorher aus.
+1. Öffne den Ordner von Among Us, oft C:\Program Files\Epic Games\AmongUs
+   Du findest ihn auch im Epic-Launcher in der Bibliothek: drei Punkte bei Among Us > Verwalten.
+2. Mache eine Sicherungskopie des ganzen Ordners an einem anderen Ort.
+3. Entpacke den ganzen Inhalt dieser Zip-Datei in den ORIGINALORDNER, nicht in die Kopie.
+   Richtig ist: Der Ordner "BepInEx" und die Datei "winhttp.dll" liegen direkt neben "Among Us.exe".
+4. Starte das Spiel wie gewohnt über den Epic-Launcher, nicht über "Among Us.exe".
+5. Der erste Start dauert mehrere Minuten. Bitte warten und das Fenster nicht schließen.
+Schalte automatische Updates für Among Us bis zum Spieleabend aus, sonst passt die Mod vielleicht nicht mehr.
+
+HAT ES GEKLAPPT?
+- Im Hauptmenü steht "The Other Roles" mit v4.8.1.
+- Unter Inventar > Haustiere gibt es eigene Tiere, zum Beispiel Cerby, Simba und Glitch.
+  Fehlen sie, liegt der Bugfix nicht am richtigen Platz. Dann das Paket noch einmal entpacken.
+
+ZUSAMMEN SPIELEN
+- Alle brauchen genau dieses Paket. Andere Fassungen passen nicht zusammen.
+- Steam und Epic sollten zusammen in eine Lobby können, wenn die Spielfassung gleich ist.
+- Alle wählen unten rechts dieselbe Region: Modded EU (MEU).
+- Einer erstellt das Spiel und gibt den Code weiter. Nur er stellt die Regeln ein.
+
+WENN ETWAS SCHIEFGEHT
+Kopiere die Datei BepInEx\LogOutput.log aus deinem Mod-Ordner, BEVOR du das Spiel neu startest.
+Beim nächsten Start wird sie überschrieben. Schick sie zusammen mit einer kurzen Beschreibung weiter.
+
+WIEDER LOSWERDEN
+Steam: Einfach den kopierten Ordner löschen.
+Epic:  Im Ordner von Among Us "BepInEx", "dotnet", "TorBugfix-Infos", "winhttp.dll", "doorstop_config.ini"
+       und "ZUERST-LESEN.txt" löschen. Oder die Sicherungskopie zurückspielen.
+
+------------------------------------------------------
+The Other Roles 4.8.1: https://github.com/JFU86/TheOtherRoles/releases/tag/v4.8.1
+unverändert übernommen, der Quellcode liegt dort. TorBugfix: GPLv3, Lizenz, Änderungen und
+Quellcode liegen im Ordner TorBugfix-Infos.
+
+This mod is not affiliated with Among Us or Innersloth LLC, and the content contained therein is not endorsed or otherwise sponsored by Innersloth LLC. Portions of the materials contained herein are property of Innersloth LLC. (c) Innersloth LLC.
