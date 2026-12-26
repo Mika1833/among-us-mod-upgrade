@@ -1,79 +1,71 @@
 using System.Reflection;
-using BepInEx.Logging;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using UnityEngine;
 
 namespace TorBugfix;
 
 /// <summary>
-/// Lädt das eingebettete AssetBundle db_assets.bundle einmal und hält Bilder und Töne im Speicher.
-/// Angesprochen wird alles über den Dateinamen ohne Endung, der Ordner im Unity-Projekt ist egal.
+/// Bilder und Töne aus dem Ordner bahn, eingebettet in die DLL. Jede Datei wird beim ersten Gebrauch geladen und dann behalten.
+/// Angesprochen wird alles über den Dateinamen ohne Endung.
 /// </summary>
 internal static class AssetLoader
 {
-    private const string Datei = "db_assets.bundle";
+    private static readonly Dictionary<string, Sprite> Bilder = new();
+    private static readonly Dictionary<string, AudioClip> Toene = new();
 
-    private static readonly Dictionary<string, Sprite> Bilder = new(StringComparer.OrdinalIgnoreCase);
-    private static readonly Dictionary<string, AudioClip> Toene = new(StringComparer.OrdinalIgnoreCase);
-    private static readonly HashSet<string> Vermisst = new(StringComparer.OrdinalIgnoreCase);
-    private static bool _geladen;
+    internal static Sprite Bild(string name) => Hole(Bilder, name, BildLaden);
 
-    internal static ManualLogSource Log = null!;
-
-    internal static bool Vorhanden => Assembly.GetExecutingAssembly().GetManifestResourceInfo(Datei) != null;
-
-    internal static Sprite? Bild(string name) => Hole(Bilder, name);
-
-    internal static AudioClip? Ton(string name) => Hole(Toene, name);
+    private static AudioClip Ton(string name) => Hole(Toene, name, TonLaden);
 
     internal static void Abspielen(string name, float lautstaerke = 0.8f)
     {
-        var ton = Ton(name);
-        if (ton && Constants.ShouldPlaySfx()) SoundManager.Instance.PlaySound(ton, false, lautstaerke, null);
+        if (Constants.ShouldPlaySfx()) SoundManager.Instance.PlaySound(Ton(name), false, lautstaerke, null);
     }
 
     /// <summary>Dasselbe Bild, so breit wie das Original und am selben Punkt verankert.</summary>
     internal static Sprite? Passend(string name, Sprite? original)
     {
+        if (!original) return null;
         var bild = Bild(name);
-        if (!bild || !original) return null;
         var anker = new Vector2(original!.pivot.x / original.rect.width, original.pivot.y / original.rect.height);
-        return Sprite.Create(bild!.texture, bild.rect, anker, bild.rect.width / original.bounds.size.x, 0, SpriteMeshType.FullRect);
+        return Sprite.Create(bild.texture, bild.rect, anker, bild.rect.width / original.bounds.size.x, 0, SpriteMeshType.FullRect);
     }
 
-    private static T? Hole<T>(Dictionary<string, T> vorrat, string name) where T : UnityEngine.Object
+    private static T Hole<T>(Dictionary<string, T> vorrat, string name, Func<string, T> laden) where T : UnityEngine.Object
     {
-        if (!_geladen) Laden();
         if (vorrat.TryGetValue(name, out var fund) && fund) return fund;
-        if (Vermisst.Add(name)) Log.LogWarning($"Bahn: {name} fehlt in {Datei}");
-        return null;
+        fund = laden(name);
+        fund.name = name;
+        // Sonst räumt Unity sie beim nächsten Szenenwechsel weg.
+        fund.hideFlags |= HideFlags.HideAndDontSave;
+        return vorrat[name] = fund;
     }
 
-    private static void Laden()
+    private static Sprite BildLaden(string name)
     {
-        _geladen = true;
-        var uhr = System.Diagnostics.Stopwatch.StartNew();
-        using var strom = Plugin.Da(Assembly.GetExecutingAssembly().GetManifestResourceStream(Datei), Datei);
+        var bogen = new Texture2D(2, 2, TextureFormat.ARGB32, true);
+        if (!ImageConversion.LoadImage(bogen, new Il2CppStructArray<byte>(Lesen(name + ".png")), false)) throw new InvalidDataException(name);
+        bogen.wrapMode = TextureWrapMode.Clamp;
+        bogen.hideFlags |= HideFlags.HideAndDontSave;
+        return Sprite.Create(bogen, new Rect(0f, 0f, bogen.width, bogen.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+    }
+
+    // Nur für die Dateien aus werkzeuge/bahn/gong.py: 16 Bit, einkanalig, 44 Bytes Kopf
+    private static AudioClip TonLaden(string name)
+    {
+        var datei = Lesen(name + ".wav");
+        var werte = new float[(datei.Length - 44) / 2];
+        for (var i = 0; i < werte.Length; i++) werte[i] = BitConverter.ToInt16(datei, 44 + i * 2) / 32768f;
+        var ton = AudioClip.Create(name, werte.Length, 1, BitConverter.ToInt32(datei, 24), false);
+        ton.SetData(new Il2CppStructArray<float>(werte), 0);
+        return ton;
+    }
+
+    private static byte[] Lesen(string datei)
+    {
+        using var strom = Plugin.Da(Assembly.GetExecutingAssembly().GetManifestResourceStream(datei), datei);
         using var speicher = new MemoryStream();
         strom.CopyTo(speicher);
-        var paket = AssetBundle.LoadFromMemory(new Il2CppStructArray<byte>(speicher.ToArray()));
-        if (!paket) throw new InvalidDataException($"{Datei} passt nicht zur Unity-Version des Spiels ({Application.unityVersion})");
-        // LoadAsset und GetAllAssetNames fehlen im Spiel, dieser Weg ist da. allAssets wartet, bis alles geladen ist.
-        foreach (var inhalt in paket.LoadAllAssetsAsync().allAssets)
-        {
-            if (inhalt.TryCast<Sprite>() is { } bild) Merken(Bilder, bild);
-            else if (inhalt.TryCast<AudioClip>() is { } ton) Merken(Toene, ton);
-        }
-
-        // Nur das Archiv schließen, die geladenen Bilder und Töne bleiben.
-        paket.Unload(false);
-        Log.LogInfo($"Bahn: {Bilder.Count} Bilder und {Toene.Count} Töne in {uhr.ElapsedMilliseconds} ms geladen");
-    }
-
-    private static void Merken<T>(Dictionary<string, T> vorrat, T inhalt) where T : UnityEngine.Object
-    {
-        // Sonst räumt Unity sie beim nächsten Szenenwechsel weg.
-        inhalt.hideFlags |= HideFlags.DontUnloadUnusedAsset;
-        vorrat[inhalt.name] = inhalt;
+        return speicher.ToArray();
     }
 }

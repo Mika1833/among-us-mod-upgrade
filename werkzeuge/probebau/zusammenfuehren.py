@@ -15,7 +15,7 @@ s=re.sub(r'\s*<PackageReference Include="(AmongUs\.GameLibs\.Steam|BepInEx\.IL2C
 s=tausche(s,'<RestorePackagesWithLockFile>true','<RestorePackagesWithLockFile>false')
 s=tausche(s,'<Folder Include="Players\\" />','<Reference Include="$(InteropDir)/*.dll" Private="false" />\n\t  <Reference Include="$(ReactorDll)" Private="false" />')
 s=tausche(s,'<Version>4.8.1</Version>',f'<Version>{FASSUNG}</Version>')
-s=tausche(s,'<EmbeddedResource Include="Resources\\**" />','<EmbeddedResource Include="Resources\\**" />\n        <EmbeddedResource Include="Bugfix\\Bilder\\*.png" LogicalName="%(Filename)%(Extension)" />\n        <EmbeddedResource Include="Bugfix\\Bilder\\*.bundle" LogicalName="%(Filename)%(Extension)" />')
+s=tausche(s,'<EmbeddedResource Include="Resources\\**" />','<EmbeddedResource Include="Resources\\**" />\n        <EmbeddedResource Include="Bugfix\\Bilder\\*.png" LogicalName="%(Filename)%(Extension)" />\n        <EmbeddedResource Include="Bugfix\\Bilder\\*.wav" LogicalName="%(Filename)%(Extension)" />')
 schreib(f,s); os.remove(Z+'packages.lock.json'); shutil.copy(Q+'/nuget.config',sys.argv[1]+'/nuget.config')
 
 # Start: Der Bugfix läuft am Ende von Load, wie vorher als eigene Mod danach.
@@ -31,7 +31,7 @@ schreib(f,tausche(s,'VersionString = "4.8.1"',f'VersionString = "{FASSUNG}"'))
 
 # Bugfix-Quellcode: Das Projekt von TOR kennt keine automatischen usings.
 os.makedirs(Z+'Bugfix/Bilder')
-for f in glob.glob(Q+'/*.png')+glob.glob(Q+'/*.bundle'): shutil.copy(f,Z+'Bugfix/Bilder')
+for f in glob.glob(Q+'/*.png')+glob.glob(Q+'/bahn/*'): shutil.copy(f,Z+'Bugfix/Bilder')
 for f in glob.glob(Q+'/*.cs'):
     s=lies(f); da=set(re.findall(r'^using [\w.]+;$',s,re.M))
     kopf=['using '+n+';' for n in ('System','System.Collections.Generic','System.IO','System.Linq','System.Net.Http','System.Threading','System.Threading.Tasks')]

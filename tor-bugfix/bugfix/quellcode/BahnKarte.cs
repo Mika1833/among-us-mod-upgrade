@@ -19,10 +19,11 @@ internal static class BahnKarte
     private static readonly List<(Vent Schacht, Sprite Bild)> Schaechte = new();
 
     internal static bool Aktiv => _karte;
+    internal static ShipStatus? Karte => _karte;
 
     internal static void Patch(Harmony harmony, ManualLogSource log)
     {
-        _log = AssetLoader.Log = log;
+        _log = log;
         harmony.Patch(Plugin.Da(AccessTools.Method(typeof(ShipStatus), nameof(ShipStatus.Awake)), "ShipStatus.Awake"), postfix: new HarmonyMethod(typeof(BahnKarte), nameof(KarteNachher)));
         harmony.Patch(Plugin.Da(AccessTools.Method(typeof(HudManager), nameof(HudManager.Update)), "HudManager.Update"), postfix: new HarmonyMethod(typeof(BahnKarte), nameof(JedesBild)));
         harmony.Patch(Plugin.Da(AccessTools.Method(typeof(PlayerControl), nameof(PlayerControl.StartMeeting)), "PlayerControl.StartMeeting"), postfix: new HarmonyMethod(typeof(BahnKarte), nameof(MeetingNachher)));
@@ -108,7 +109,6 @@ internal static class BahnKarte
     private static void FensterSetzen(ShipStatus karte)
     {
         var bild = AssetLoader.Bild("ice_fenster");
-        if (!bild) return;
         var anzahl = 0;
         foreach (var raum in karte.GetComponentsInChildren<PlainShipRoom>())
         {
@@ -127,7 +127,7 @@ internal static class BahnKarte
                 fenster.transform.SetParent(karte.transform);
                 // Wie bei Figuren: Was weiter oben steht, liegt weiter hinten.
                 fenster.transform.position = new Vector3(x, wand.point.y + UeberKante, wand.point.y / 1000f);
-                fenster.transform.localScale = Vector3.one * (Fensterhoehe / bild!.bounds.size.y / karte.transform.lossyScale.y);
+                fenster.transform.localScale = Vector3.one * (Fensterhoehe / bild.bounds.size.y / karte.transform.lossyScale.y);
                 fenster.AddComponent<SpriteRenderer>().sprite = bild;
                 anzahl++;
                 _log.LogInfo($"Bahn: Fenster bei {x:F1} / {wand.point.y:F1}");
