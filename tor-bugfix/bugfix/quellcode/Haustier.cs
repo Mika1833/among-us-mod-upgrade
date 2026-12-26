@@ -96,6 +96,7 @@ internal static class Haustier
         Flimmer(),
         Neu("Duplex", "Duplex", 1.1f, Durchgehend, 9f),
         Neu("StrawberryPi", "Strawberry Pi", 0.9f),
+        Quassel(),
     };
 
     private static Art Neu(string datei, string name, float groesse, int[]? stehen = null, float tempo = 14f, bool spielerfarbe = false) => new()
@@ -176,6 +177,16 @@ internal static class Haustier
             35, 36, 36, 37, 38, 38, 38, 39, 40, 40, 40, 40, 41, 41, 26, 26, 26, 16, 16, 17, 17, 16, 16,
         };
         (art.Fruehestens, art.Spaetestens) = (20f, 30f);
+        return art;
+    }
+
+    // Winkt und plappert ab und zu
+    private static Art Quassel()
+    {
+        var art = Neu("Quassel", "Quassel", 1.05f);
+        art.Zeilen = 5;
+        art.Besonderes = new[] { 28, 29, 30, 29, 30, 29, 31, 32, 33, 32, 33, 32, 34, 34 };
+        (art.Fruehestens, art.Spaetestens) = (10f, 15f);
         return art;
     }
 

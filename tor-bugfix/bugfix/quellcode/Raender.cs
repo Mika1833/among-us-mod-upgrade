@@ -19,6 +19,7 @@ internal static class Raender
         ["Orbit.png"] = (33, 13, 17, 1),
         ["Phoenix.png"] = (11, 0, 32, 23),
         ["Quader.png"] = (31, 7, 22, 38),
+        ["Quassel.png"] = (34, 12, 9, 2),
         ["Ratte.png"] = (10, 11, 3, 39),
         ["StrawberryPi.png"] = (49, 11, 27, 33),
         ["Symbole.png"] = (2, 7, 3, 8),

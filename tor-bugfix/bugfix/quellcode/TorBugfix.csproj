@@ -33,6 +33,7 @@
     <EmbeddedResource Include="Flimmer.png" LogicalName="Flimmer.png" />
     <EmbeddedResource Include="Duplex.png" LogicalName="Duplex.png" />
     <EmbeddedResource Include="StrawberryPi.png" LogicalName="StrawberryPi.png" />
+    <EmbeddedResource Include="Quassel.png" LogicalName="Quassel.png" />
     <EmbeddedResource Include="Symbole.png" LogicalName="Symbole.png" />
   </ItemGroup>
   <!-- Bauen: dotnet build -c Release -p:InteropDir="<Among Us>/BepInEx/interop" -->

@@ -1,6 +1,6 @@
-// Orbit, Flimmer, Duplex und Strawberry Pi im Stil der übrigen Tiere. Aufruf: node technik/technik.js, danach python3 packen.py.
-// 28 Bilder zu je 288x224: 0-7 Stehen, 8-15 Laufen, 16-23 Streicheln, 24-25 Trauern, 26-27 Erschrecken
-// Keine Schrift ins Bild: Schaut ein Tier nach links, ist es gespiegelt.
+// Orbit, Flimmer, Duplex, Strawberry Pi und Quassel im Stil der übrigen Tiere. Aufruf: node technik/technik.js, danach python3 packen.py.
+// 28 Bilder zu je 288x224: 0-7 Stehen, 8-15 Laufen, 16-23 Streicheln, 24-25 Trauern, 26-27 Erschrecken, bei Quassel 28-34 Plappern
+// Schrift nur, wenn sie auch gespiegelt stimmt (OHO, AHA): Schaut ein Tier nach links, steht sie sonst verkehrt.
 const {chromium}=require('playwright');let n=0;
 const oval=(x,y,a,b)=>`M${x-a} ${y} a${a} ${b} 0 1 0 ${2*a} 0 a${a} ${b} 0 1 0 ${-2*a} 0z`;
 const AUSSEN=13.5,INNEN=4.6;
@@ -108,4 +108,30 @@ function pi(o){const b=(o.b||0)+(o.liegt?16:0),T=`rotate(${o.n||0} 128 192) tran
     +led(74,152,o.rot?'#ff5a4d':'#7dff9a',o.led,6)}])+w}
 const PIF=[...A8.map(k=>({b:1.5-1.5*co(k),a:k===5?'zu':undefined,led:k%4<2,bx:3*si(k)||.1})),...A8.map(k=>({b:wipp(k),n:3*si(k),p:[schritt(k,0,14,12),schritt(k,.5,14,12)],led:k%2,bx:5})),
  ...A8.map(k=>({a:'froh',b:-1+1.5*co(k,2),n:4*si(k),led:k%4!==3,ping:k+.01})),{liegt:1,a:'x',rot:1,led:1},{liegt:1,a:'x',rot:1,led:0},{a:'weit',b:-5,n:-3,rot:1,led:1,bx:.1},{a:'weit',b:-1,n:3,rot:1,led:0,bx:.1}];
-malen([['Orbit',SAT.map(v=>()=>sat(v))],['Flimmer',CRT.map(v=>()=>'<g transform="translate(12.8 20.1) scale(.9)">'+crt(v)+'</g>')],['Duplex',Q.map(v=>()=>quant(v))],['StrawberryPi',PIF.map(v=>()=>pi(v))]]);
+// ---------------- Quassel: plappernder Roboter auf einem Rad
+const QS={K:'#1d1a2b',F:'#ffc933',S:'#d08a1a',L:'#fffbe0',C:'#e4ebf0',CS:'#b3c0ca',O:'#2f9fb3',OS:'#1c6880',M:'#aab6c0',MS:'#6c7a88'};
+function rob(o){const l=o.liegt,b=o.b||0,T=l?'translate(118 147) rotate(-80)':`translate(${126+(o.x||0)} ${112+b}) rotate(${o.n||0} 0 64)`,rx=l?186:126,ry=l?176:177,gr=l?'#7d8a90':QS.F,gs=l?'#525d64':QS.S;
+ const rad=[{f:'#2b3238',d:oval(rx,ry,24,24),drauf:kr(rx,ry,13,QS.M)+`<g transform="rotate(${o.rad||0} ${rx} ${ry})">`+strich(`M${rx-10} ${ry} h20 M${rx} ${ry-10} v20`,QS.MS,4)+strich(`M${rx-20} ${ry} h3 M${rx+17} ${ry} h3 M${rx} ${ry-20} v3 M${rx} ${ry+17} v3`,'#66717a',5)+'</g>'+kr(rx,ry,4.5,QS.O)}];
+ const gabel=l?[]:[{t:T,f:QS.MS,d:'M-15 36 H15 L7 58 H-7z'}];
+ const arm=(q,[ex,ey,hx,hy],f)=>[{t:T,linie:10,frei:1,f:QS.M,d:`M${q*40} 4 Q${ex} ${ey} ${hx} ${hy}`,drauf:strich(`M${q*40} 4 Q${ex} ${ey} ${hx} ${hy}`,QS.K,14)+strich(`M${q*40} 4 Q${ex} ${ey} ${hx} ${hy}`,QS.M,7.5)},{t:`${T} translate(${hx} ${hy}) rotate(${Math.atan2(hy-ey,hx-ex)*180/Math.PI})`,f:f||QS.O,d:'M-6 -9 C2 -13 10 -13 18 -10 L16 -3 L8 -2 L8 3 L16 4 L18 11 C10 14 2 13 -6 9z',innen:`<path d="M-10 3 H30 V20 H-10z" fill="${QS.OS}"/>`}];
+ const kl=o.kl||0,lid=o.a;
+ const auge2=lid==='froh'?strich('M-5 -14 q13 -19 26 0','#8ff3ff',6):lid==='zu'||lid==='aus'?strich('M-5 -17 H21',lid==='aus'?'#4a5a60':'#8ff3ff',6)
+  :`<path d="${oval(8+(o.bx||2),-17,lid==='weit'?12:10,lid==='weit'?13:11)}" fill="#8ff3ff"/><path d="${oval(9+(o.bx||2)*1.5,-17,lid==='weit'?4:5.5,lid==='weit'?4.5:6.5)}" fill="#0f2326"/><path d="${oval(13+(o.bx||2)*1.4,-22,3,3)}" fill="#fff"/>`;
+ const mund=[0,1,2,3,4].map(i=>{const h=o.red?3+7*rnd(i+o.red*13):lid==='froh'?[5,7,8,7,5][i]:3;return `<rect x="${-8+i*8}" y="${17-h}" width="5" height="${2*h}" rx="2.5" fill="${l?'#4a5a60':'#2f7f96'}"/>`}).join('');
+ const blase=o.sagt?`<g transform="translate(214 ${38+(o.by||0)})"><path d="M-34 -22 H34 Q43 -22 43 -13 V9 Q43 18 34 18 H-12 L-28 33 L-24 18 H-34 Q-43 18 -43 9 V-13 Q-43 -22 -34 -22z" fill="#fff" stroke="${QS.K}" stroke-width="6" stroke-linejoin="round"/><text x="0" y="6" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="${QS.K}">${o.sagt}</text></g>`:'';
+ const ant=[[7,-8,41,0],[19,-14,29,2]].map(([x,y,h,v])=>{const w=(o.fa||0)*(1+v*.1)-5;return [{t:`${T} translate(-34 -47) rotate(${-kl}) translate(${x} ${y}) rotate(${w})`,duenn:1,f:QS.M,d:`M-2.4 6 L-1.9 ${-h} H1.9 L2.4 6z`},{t:`${T} translate(-34 -47) rotate(${-kl}) translate(${x} ${y}) rotate(${w})`,duenn:1,f:'#ff5a4d',d:oval(0,-h-3,4.4,4.4)}]}).flat();
+ const klappe=[...ant,{t:`${T} translate(-34 -47) rotate(${-kl})`,f:gr,d:'M-2 0 C0 -16 14 -22 34 -22 C54 -22 68 -16 70 0z',innen:strich('M12 -11 Q20 -16 30 -16',QS.L,5)}];
+ return (l?'':'')+bild(QS.K,[...arm(1,o.ar||[62,22,60,40],QS.OS),...(l?[]:rad),...gabel,...(l?rad:[]),
+  ...(kl>4?[{t:T,f:'#1d1a2b',d:'M-30 -50 H32 V-40 H-30z'}]:[]),...klappe,
+  {t:T,f:gr,d:'M-38 -46 H40 Q46 -46 45 -38 L39 32 Q38 40 30 40 H-28 Q-36 40 -37 32 L-43 -38 Q-44 -46 -38 -46z',innen:`<path d="M-50 22 Q0 30 50 18 V50 H-50z" fill="${gs}"/>`+(l?'':strich('M-34 -34 V-16',QS.L,6)),
+   drauf:`<path d="M-24 -36 H34 Q38 -36 37 -31 L33 26 Q32 31 28 31 H-18 Q-23 31 -24 26 L-29 -31 Q-29 -36 -24 -36z" fill="${l?'#aeb4ad':QS.C}" stroke="${QS.K}" stroke-width="4.5"/>`+kr(8,-17,17,'#0f2326')+`<g transform="translate(-1 0)">${auge2}</g>`+mund+led(-19,-27,l?'#ff5a4d':'#7dff9a',o.led===undefined?1:o.led,4)},
+  ...arm(-1,o.al||[-62,22,-58,42])])+blase}
+const an=(q,w,l=42)=>{const a=w*Math.PI/180;return [q*40+q*l*.55*Math.cos(a)+q*6,4+l*.55*Math.sin(a)+8*Math.cos(a),q*40+q*l*Math.cos(a),4+l*Math.sin(a)]};
+const ROB=[...A8.map(k=>({b:1.2-1.2*co(k),n:2.5*si(k),bx:3*si(k)||.1,a:k===5?'zu':undefined,al:an(-1,62-6*si(k)),ar:an(1,62+6*si(k)),led:k%4<3,fa:5*si(k,2)})),
+ ...A8.map(k=>({b:-1-2*co(k,2),n:9+2*si(k,2),rad:k*45,al:an(-1,-35+22*si(k)),ar:an(1,-30-22*si(k)),bx:4,kl:3+3*co(k,2),fa:9*si(k,2)})),
+ ...A8.map(k=>({a:'froh',b:-3*Math.abs(si(k)),n:7*si(k),al:an(-1,-62+20*si(k,2)),ar:an(1,-62-20*si(k,2)),kl:8+8*co(k,2),rad:20*si(k),fa:9*si(k,2)})),
+ {liegt:1,a:'aus',led:1,al:an(-1,-78,36),ar:an(1,60,40)},{liegt:1,a:'aus',led:0,al:an(-1,-78,36),ar:an(1,60,40)},
+ {a:'weit',b:2,n:-5,al:an(-1,-70),ar:an(1,-70),kl:13,sagt:'!AAA!',bx:.1,red:3},{a:'weit',b:5,n:4,al:an(-1,-50),ar:an(1,-55),kl:8,sagt:'!AAA!',bx:.1,red:5},
+ // 28-34 winkt und plappert
+ ...[0,1,2,3,4,5,6].map(k=>({b:1.2-1.2*co(k),n:2.5*si(k),bx:3,al:an(-1,[20,-25,-42,-15,-42,-15,20][k]),ar:an(1,62+6*si(k)),kl:[4,10,4,13,5,9,3][k],red:k+1,sagt:k<3?'OHO':k===3?'':'AHA',by:-2*si(k,2),led:k%2,fa:7*si(k,2)}))];
+malen([['Orbit',SAT.map(v=>()=>sat(v))],['Flimmer',CRT.map(v=>()=>'<g transform="translate(12.8 20.1) scale(.9)">'+crt(v)+'</g>')],['Duplex',Q.map(v=>()=>quant(v))],['StrawberryPi',PIF.map(v=>()=>pi(v))],['Quassel',ROB.map(v=>()=>rob(v))]]);

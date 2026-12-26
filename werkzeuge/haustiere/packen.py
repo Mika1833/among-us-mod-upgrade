@@ -8,7 +8,7 @@ def png(im,z):
 NEU5={'Zerberus','Katze','Helferlein','Maus','Eule','Maulwurf','Guerteltier','Phoenix'}
 # Professor und Ashley fliegen höher: 40 Bildpunkte mehr nach oben, der Boden bleibt gleich weit vom unteren Rand
 # Diese zeichnen technik/technik.js und technik/glitch.py
-TECHNIK={'Glitch','GlitchFest','Orbit','Flimmer','Duplex','StrawberryPi'}
+TECHNIK={'Glitch','GlitchFest','Orbit','Flimmer','Duplex','StrawberryPi','Quassel'}
 HOCH={'Eule':264,'Phoenix':264}
 def lade(n):
     # Neu gezeichnete Bögen zuerst, sonst bleibt der fertige aus dem Quellcode
@@ -19,7 +19,7 @@ def farbe(im,K,S,fest=None):
     if fest:
         f=fest.split();p=o.split();o=Image.merge('RGBA',[ImageChops.add(p[i],f[i]) for i in range(3)]+[a])
     return o
-L=[('Zerberus','Zerberus'),('Katze','Katze'),('Helferlein','Helferlein'),('Maus','Maus'),('Ratte','Ratte'),('Quader','Quader'),('Eule','Eule'),('Maulwurf','Maulwurf'),('Guerteltier','Guerteltier'),('Wildschwein','Wildschwein'),('Krebs','Einsiedlerkrebs'),('FroschSignal','Frosch'),('Phoenix','Phoenix')]+[(n,n) for n in('Glitch','Orbit','Flimmer','Duplex','StrawberryPi')]
+L=[('Zerberus','Zerberus'),('Katze','Katze'),('Helferlein','Helferlein'),('Maus','Maus'),('Ratte','Ratte'),('Quader','Quader'),('Eule','Eule'),('Maulwurf','Maulwurf'),('Guerteltier','Guerteltier'),('Wildschwein','Wildschwein'),('Krebs','Einsiedlerkrebs'),('FroschSignal','Frosch'),('Phoenix','Phoenix')]+[(n,n) for n in('Glitch','Orbit','Flimmer','Duplex','StrawberryPi','Quassel')]
 sym=Image.new('RGBA',(2016,672));fest=lade('FroschFest');gfest=lade('GlitchFest')
 for i,(q,z) in enumerate(L):
     im=lade(q);print(z,im.size)

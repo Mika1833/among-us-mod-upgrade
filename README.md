@@ -26,7 +26,7 @@ Neue Fassung: Nummer in `TorBugfix.csproj`, `Plugin.cs`, `ANLEITUNG-BUGFIX.md`, 
 
 ## Tiere zeichnen
 In `werkzeuge/haustiere`: `python3 neu4/bau.py [stil nager eule grab drei frosch-signal phoenix]` zeichnet neu, `python3 neu4/brie.py` zeichnet Brie
-(im Spiel ist `Brie-auf`). Cubix und Wattson zeichnet `node end/cubix.js` und `node end/wattson.js`. `python3 neu5/bau.py` zeichnet darauf aufbauend die acht nach dem Test von 1.8.6 überarbeiteten Tiere: Cerby, Simba, Wattson, Brie, Professor, Pauli, Dillo und Ashley. Glitch zeichnet `python3 technik/glitch.py`, Orbit, Flimmer, Duplex und Strawberry Pi `node technik/technik.js`. Danach übernimmt `python3 packen.py` die Bilder in den Quellcode.
+(im Spiel ist `Brie-auf`). Cubix und Wattson zeichnet `node end/cubix.js` und `node end/wattson.js`. `python3 neu5/bau.py` zeichnet darauf aufbauend die acht nach dem Test von 1.8.6 überarbeiteten Tiere: Cerby, Simba, Wattson, Brie, Professor, Pauli, Dillo und Ashley. Glitch zeichnet `python3 technik/glitch.py`, Orbit, Flimmer, Duplex, Strawberry Pi und Quassel `node technik/technik.js`. Danach übernimmt `python3 packen.py` die Bilder in den Quellcode.
 `neu4/bau.py` ändert die Vorlagen aus `end/`, deshalb Änderungen dort eintragen und nicht in den erzeugten `neu4/*.js`. Für die acht Tiere stehen Änderungen in `neu5/bau.py`.
 
 ## Stand
