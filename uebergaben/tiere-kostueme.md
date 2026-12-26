@@ -1,6 +1,6 @@
 # Übergabe: TOR – Tiere & Kostüme
 **Ziel:** Eigene Haustiere pflegen, danach eigene Hüte, Visiere, Namensschilder und Farben.
-**Stand (25.12.2026):** 13 Tiere sind in 1.8.6 eingebaut: Cerby, Simba, Wattson, Brie, Splinter, Cubix, Professor, Pauli, Dillo, Waddels, Shelldon, Kermy, Ashley. Acht davon sind in 1.8.7 neu gezeichnet. Alle sind mit 1.8.8 offline im Spiel bestätigt, online noch nicht. Mit 1.8.9 kamen sieben Technik-Tiere dazu, noch nicht im Spiel getestet: Glitch, Orbit, Flimmer, Duplex, Strawberry Pi, Quassel, Argus. Kostüme sind nur Ideen.
+**Stand (25.12.2026):** 13 Tiere sind in 1.8.6 eingebaut: Cerby, Simba, Wattson, Brie, Splinter, Cubix, Professor, Pauli, Dillo, Waddels, Shelldon, Kermy, Ashley. Acht davon sind in 1.8.7 neu gezeichnet. Alle sind mit 1.8.8 offline im Spiel bestätigt, online noch nicht. Mit 1.8.9 kamen sieben Technik-Tiere dazu, ebenfalls offline bestätigt: Glitch, Orbit, Flimmer, Duplex, Strawberry Pi, Quassel, Argus. Kostüme sind nur Ideen.
 **Entschieden:**
 - Stil wie die Tiere aus dem Spiel: dicke dunkle Kontur, weiche Schatten, wenig Kleinteile
 - Cubix und Wattson haben kein Gesicht. Cubix und Kermy tragen die Spielerfarbe, auch auf der Kachel
@@ -14,4 +14,4 @@
 **So wird gearbeitet:** Entwurf als Bild oder GIF zeigen, dann einbauen. Auf dunkle Kanten und abgeschnittene Teile achten. 7 Bilder je Zeile, 288×224, Boden bei y=208. Professor und Ashley haben 288×264, oben 40 mehr zum Fliegen (`Flughoehe` in `Haustier.cs`).
 **Vorsicht:** Ein Bild ist im Spiel ein Rechteck, den leeren Rand misst `werkzeuge/haustiere/raender.py` bei jedem `bau.sh` und schreibt ihn nach `Raender.cs`. Neue Bögen mit 264 Höhe dort eintragen. Kennungen der Tiere (`pet_tor_…`) nie ändern, das Spiel speichert die Wahl darunter. `Quader.png`, `Frosch.png` und `Glitch.png` sind in Signalfarben und brauchen ungefilterte PNG-Zeilen, das macht `packen.py`.
 **Offen (Merkliste, „Aussehen und Bedienung“):** Hüte und Kostüm-Sets zu Cerby, Wattson und Simba, eigene Farbe per Chatbefehl, drei Zusatzfarben. Vorschlag: mit einem Teil von Cerby als Probe anfangen.
-**Nächster Schritt:** Fragen, ob die sieben Technik-Tiere im Spiel passen, vor allem ob Flimmer und Duplex beim Tod des Besitzers das Trauerbild zeigen. Danach mit der Person klären, ob als Nächstes Kostüme oder weitere Tiere drankommen.
+**Nächster Schritt:** Mit der Person klären, ob als Nächstes Kostüme oder weitere Tiere drankommen.

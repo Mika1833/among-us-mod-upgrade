@@ -201,8 +201,7 @@ Neu in 1.7.0, erstmals nicht nur Fehlerkorrekturen:
 Dafür brauchen online wirklich alle dieselbe Fassung, sonst sehen Mitspieler andere Farben, Rollen und Sieger.
 
 Alle sieben Offline-Durchgänge des Testplans sind mit 1.7.0 bestanden. Die Korrekturen aus 1.7.1 bis 1.7.5 und die
-Haustiere aus 1.8.0 bis 1.8.8 sind offline bestätigt. Die Technik-Tiere aus
-1.8.9 und alles, was nur online geht, sind noch nicht im laufenden Spiel getestet.
+Haustiere aus 1.8.0 bis 1.8.9 sind offline bestätigt. Alles, was nur online geht, ist noch nicht im laufenden Spiel getestet.
 
 ## Einrichten
 

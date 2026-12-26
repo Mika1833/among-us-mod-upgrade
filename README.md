@@ -30,7 +30,7 @@ In `werkzeuge/haustiere`: `python3 neu4/bau.py [stil nager eule grab drei frosch
 `neu4/bau.py` ändert die Vorlagen aus `end/`, deshalb Änderungen dort eintragen und nicht in den erzeugten `neu4/*.js`. Für die acht Tiere stehen Änderungen in `neu5/bau.py`.
 
 ## Stand
-- Alle sieben Offline-Durchgänge sind mit 1.7.0 bestanden. 1.8.8 ist offline bestätigt. 1.8.9 mit sieben Technik-Tieren ist gebaut, aber noch nicht im Spiel getestet. Online ist noch nichts getestet.
+- Alle sieben Offline-Durchgänge sind mit 1.7.0 bestanden. 1.8.9 ist offline bestätigt. Online ist noch nichts getestet.
 - Alles, was nur online geht, ist offen. Online brauchen alle dieselbe `TorBugfix.dll`.
 - Geprüft wird gegen die Schnittstellen von 2026.9.29, neuere gibt es bisher nicht öffentlich.
 
