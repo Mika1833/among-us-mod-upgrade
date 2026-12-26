@@ -19,7 +19,7 @@ namespace TorBugfix;
 /// </summary>
 // Die Kennung stammt vom alten Namen Cl4ptpDraftFix.dll und bleibt: Liegt die alte Datei noch im Ordner, lädt BepInEx nur
 // die neuere von beiden, statt alles doppelt zu ändern.
-[BepInPlugin("de.cl4ptp.draftfix", "TOR 4.8.1 Bugfix", "1.8.9")]
+[BepInPlugin("de.cl4ptp.draftfix", "TOR 4.8.1 Bugfix", "1.9.0")]
 [BepInProcess("Among Us.exe")]
 [BepInDependency("me.eisbison.theotherroles")]
 public class Plugin : BasePlugin
