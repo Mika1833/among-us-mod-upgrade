@@ -109,6 +109,7 @@ public class Plugin : BasePlugin
         Versuche("Bahn-Karte", () => BahnKarte.Patch(harmony, Log));
         Versuche("Bahn-WLAN", () => BahnWlan.Patch(harmony, Log));
         Versuche("Bahn-Ticket", () => BahnTicket.Patch(harmony, Log));
+        Versuche("Bahn-HU", () => BahnHu.Patch(harmony, Log));
         Versuche("Bahn-Durchsage", () => BahnDurchsage.Patch(harmony, Log));
         harmony.Patch(Da(AccessTools.Method(typeof(ChatController), nameof(ChatController.AddChat)), "AddChat"), prefix: new HarmonyMethod(typeof(Plugin), nameof(ChatVorher)));
         _soundStop = Da(AccessTools.Method(asm.GetType("TheOtherRoles.SoundEffectsManager", true), "stop"), "stop");

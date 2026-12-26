@@ -50,15 +50,45 @@ internal static class AssetLoader
         return Sprite.Create(bogen, new Rect(0f, 0f, bogen.width, bogen.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
     }
 
-    // Nur für die Dateien aus werkzeuge/bahn/gong.py: 16 Bit, einkanalig, 44 Bytes Kopf
     private static AudioClip TonLaden(string name)
     {
-        var datei = Lesen(name + ".wav");
-        var werte = new float[(datei.Length - 44) / 2];
-        for (var i = 0; i < werte.Length; i++) werte[i] = BitConverter.ToInt16(datei, 44 + i * 2) / 32768f;
-        var ton = AudioClip.Create(name, werte.Length, 1, BitConverter.ToInt32(datei, 24), false);
+        var (werte, kanaele, rate) = WavLesen(Lesen(name + ".wav"));
+        var ton = AudioClip.Create(name, werte.Length / kanaele, kanaele, rate, false);
         ton.SetData(new Il2CppStructArray<float>(werte), 0);
         return ton;
+    }
+
+    // WAV mit 16 Bit PCM, ein- oder mehrkanalig. Zusätzliche Abschnitte wie LIST schreiben viele Programme mit hinein, sie werden übersprungen.
+    internal static (float[] Werte, int Kanaele, int Rate) WavLesen(byte[] datei)
+    {
+        string Kennung(int ort) => System.Text.Encoding.ASCII.GetString(datei, ort, 4);
+        if (datei.Length < 12 || Kennung(0) != "RIFF" || Kennung(8) != "WAVE") throw new InvalidDataException("keine WAV-Datei");
+        int kanaele = 0, rate = 0;
+        for (var ort = 12; ort + 8 <= datei.Length;)
+        {
+            var laenge = BitConverter.ToInt32(datei, ort + 4);
+            var inhalt = ort + 8;
+            if (laenge < 0) break;
+            switch (Kennung(ort))
+            {
+                case "fmt ":
+                    int art = BitConverter.ToUInt16(datei, inhalt), bits = BitConverter.ToUInt16(datei, inhalt + 14);
+                    // 0xFFFE ist dieselbe Art mit längerem Kopf
+                    if (art is not (1 or 0xFFFE) || bits != 16) throw new InvalidDataException($"WAV braucht 16 Bit PCM, ist aber Art {art} mit {bits} Bit");
+                    kanaele = BitConverter.ToUInt16(datei, inhalt + 2);
+                    rate = BitConverter.ToInt32(datei, inhalt + 4);
+                    break;
+                case "data" when kanaele > 0:
+                    var werte = new float[Math.Min(laenge, datei.Length - inhalt) / 2 / kanaele * kanaele];
+                    for (var i = 0; i < werte.Length; i++) werte[i] = BitConverter.ToInt16(datei, inhalt + i * 2) / 32768f;
+                    return (werte, kanaele, rate);
+            }
+
+            // Abschnitte beginnen immer auf einer geraden Stelle.
+            ort = inhalt + laenge + (laenge & 1);
+        }
+
+        throw new InvalidDataException("WAV ohne Tondaten");
     }
 
     private static byte[] Lesen(string datei)

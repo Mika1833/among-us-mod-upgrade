@@ -1,6 +1,6 @@
 # Übergabe: TOR – Map-Skins
 **Ziel:** Neue Optik für die vorhandenen Karten entwerfen (Skeld, Mira HQ, Polus, Airship, Fungle). Grundriss, Aufgaben und Laufwege bleiben, nur das Aussehen ändert sich.
-**Stand (26.12.2026):** Nur der Wunsch, noch nichts entworfen, recherchiert oder gebaut. In der Merkliste steht dazu bisher nichts.
+**Stand (26.12.2026):** Mira HQ im Bahn-Look liegt auf dem Branch `claude/mira-bahn`, gebaut, aber **nicht im Spiel getestet**: `AssetLoader.cs`, `BahnKarte.cs` (Schächte, Notbremse, Gong, Fenster), `BahnWlan.cs` („Process Data“), `BahnTicket.cs` („Enter ID Code“), `BahnHu.cs` („Prime Shields“), `BahnDurchsage.cs` (Knopf im Funkraum), `BahnUi.cs`. Bilder und Gong entstehen in `werkzeuge/bahn` und liegen in `quellcode/bahn/`, weil `raender.py` PNGs im Hauptordner für Tierbögen hält. Die Rollen TÜV-Prüfer und Bahnfahrer stehen in `rollen.md`.
 **Entschieden:** Die Mod bleibt privat für die wöchentliche Online-Runde, kein öffentlicher Release.
 **Dateien und Links:**
 - `tor-bugfix/bugfix/quellcode/Haustier.cs` – Vorbild für eigene Bilder im Spiel: laden, einfärben, Rechtecke statt Umriss, Ladezeit ins Log
@@ -22,8 +22,4 @@
 - `bau.sh` nutzt verkleinerte Unity-Schnittstellen. Fehlt eine Unity-Funktion, gibt es die vollständigen beim Probebau (`.werkstatt/interop-voll`).
 - Alle Chats bauen dieselbe DLL. Vorher `git pull`, nie gleichzeitig mit „TOR – Tiere & Kostüme“. Fertige Fassungen und Zips macht „TOR – Tests & Pakete“.
 - Submerged ist eine eigene Mod und nicht Teil davon, siehe `voicechat-submerged.md`.
-**Offen, von der Person zu klären:**
-- Welche Karte zuerst, und welches Thema?
-- Sieht jeden Skin jeder automatisch, wählt jeder selbst, oder bestimmt der Host?
-- Soll die Übersichtskarte mit umgestaltet werden?
-**Nächster Schritt:** Karte und Thema mit der Person festlegen und um zwei, drei Screenshots davon bitten.
+**Nächster Schritt:** Die Person testet auf Mira. Mit Screenshots und `LogOutput.log` Größen und Positionen nachstellen, dann nach Zustimmung auf `main`.
