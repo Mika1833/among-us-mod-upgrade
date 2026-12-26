@@ -18,8 +18,9 @@ internal static class BahnDurchsage
 
     private static readonly string[] Gruende = { "Verzögerungen im Betriebsablauf", "Personen im Gleis", "Warten auf Anschlussfahrgäste" };
     private static Color Blau => new(0.08f, 0.2f, 0.45f);
+    private static Color Feldblau => new(0.25f, 0.42f, 0.75f);
     private static Color Rot => new(0.89f, 0f, 0.1f);
-    private static Color Gelb => new(1f, 0.85f, 0.2f);
+    private static Color Orange => new(0.9f, 0.5f, 0.05f);
 
     private static ManualLogSource _log = null!;
     private static bool _aus;
@@ -144,14 +145,14 @@ internal static class BahnDurchsage
         _fenster = Gruppe("BahnFensterDurchsage", new Vector3(0f, 0f, -31f));
         var t = _fenster.transform;
         BahnUi.Flaeche(t, "db_tafel", Vector3.zero, 4.8f);
-        BahnUi.Schrift(t, "Verspätung ansagen", new Vector3(0f, 1.53f, -0.1f), new Vector2(3.6f, 0.4f), 2.6f, Color.black);
-        _zu = BahnUi.Schrift(t, "X", new Vector3(2.1f, 1.53f, -0.1f), new Vector2(0.4f, 0.4f), 3f, Rot);
+        BahnUi.Schrift(t, "Verspätung ansagen", new Vector3(0f, 1.53f, -0.1f), new Vector2(3.6f, 0.4f), 2.6f, Color.white);
+        _zu = BahnUi.Schrift(t, "X", new Vector3(2.1f, 1.53f, -0.1f), new Vector2(0.4f, 0.4f), 3f, Color.white);
         Felder.Clear();
         for (var i = 0; i < Gruende.Length; i++)
         {
             var y = 0.8f - i * 0.7f;
             Felder.Add(BahnUi.Flaeche(t, "db_feld", new Vector3(0f, y, -0.1f), 4.2f));
-            BahnUi.Schrift(t, Gruende[i], new Vector3(0f, y, -0.2f), new Vector2(3.8f, 0.5f), 2.2f, Color.black);
+            BahnUi.Schrift(t, Gruende[i], new Vector3(0f, y, -0.2f), new Vector2(3.8f, 0.5f), 2.2f, Color.white);
         }
 
         _start = BahnUi.Flaeche(t, "db_feld", new Vector3(0f, -1.33f, -0.1f), 2.8f, Rot);
@@ -175,6 +176,6 @@ internal static class BahnDurchsage
     private static void Waehlen(int nr)
     {
         _gewaehlt = nr;
-        for (var i = 0; i < Felder.Count; i++) Felder[i].color = i == nr ? Gelb : Color.white;
+        for (var i = 0; i < Felder.Count; i++) Felder[i].color = i == nr ? Orange : Feldblau;
     }
 }

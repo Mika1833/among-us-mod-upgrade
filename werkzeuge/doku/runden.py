@@ -33,3 +33,5 @@ C[4]=runde(['cleaner','camouflager','eraser'],['engineer','medium','seer','snitc
 C[6]=runde(['warlock'],['sheriff','medium'],['thief'],
  dict(modifierLover='100%',modifierLoverImpLoverRate='0%',modifierLoverBothDie='On',mediumOneTimeUse='Off'),anz=1,crewmax=6)
 C[7]=runde(['cleaner'],['sheriff'],['opportunist','jester'],{},anz=1,crewmax=6)
+# Bahn-Optik auf Mira: möglichst viele Rollen, die in den Schacht können, dazu der Security Guard zum Versiegeln
+C[8]=runde(['trickster','yoyo','ninja'],['engineer','spy','securityGuard'],['jackal','vulture','thief'],dict(vultureNumberToWin=10))

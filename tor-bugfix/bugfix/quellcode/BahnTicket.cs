@@ -7,7 +7,7 @@ namespace TorBugfix;
 
 /// <summary>
 /// Modul 3, „QR-Ticketscanner“: Auf Mira wird aus „Enter ID Code“ ein Scanner. Handy mit der Maus hineinziehen und ruhig halten.
-/// Der eigene Aufbau liegt über dem Tastenfeld, dessen Tasten tun solange nichts.
+/// Tastenfeld und Portemonnaie sind solange unsichtbar und ohne Wirkung.
 /// </summary>
 internal static class BahnTicket
 {
@@ -27,6 +27,7 @@ internal static class BahnTicket
     private static bool _gezogen, _fertig;
     private static float _gehalten, _vorn;
     private static Vector2 _griff, _ruhepunkt;
+    private static readonly List<Renderer> Versteckt = new();
 
     internal static void Patch(Harmony harmony, ManualLogSource log)
     {
@@ -56,12 +57,13 @@ internal static class BahnTicket
                 _vorn = Mathf.Min(_vorn, __instance.transform.InverseTransformPoint(maler.transform.position).z);
             _vorn -= 1f;
 
+            Verstecken(__instance);
             aufbau = new GameObject("BahnTicket") { layer = __instance.gameObject.layer };
             _aufbau = aufbau.transform;
             _aufbau.SetParent(__instance.transform, false);
             _aufbau.localPosition = new Vector3(0f, 0f, _vorn);
             BahnUi.Flaeche(_aufbau, "db_tafel", Vector3.zero, Breite);
-            BahnUi.Schrift(_aufbau, "Fahrscheinkontrolle", new Vector3(0f, 1.67f, -0.1f), new Vector2(4.4f, 0.4f), 2.6f, Color.black);
+            BahnUi.Schrift(_aufbau, "Fahrscheinkontrolle", new Vector3(0f, 1.67f, -0.1f), new Vector2(4.4f, 0.4f), 2.6f, Color.white);
             _text = BahnUi.Schrift(_aufbau, "", new Vector3(0f, 1.02f, -0.1f), new Vector2(4.6f, 0.42f), 2.2f, Color.white);
             BahnUi.Flaeche(_aufbau, "db_scanner", new Vector3(Scanner.x, Scanner.y, -0.1f), 1.7f);
             _handyBild = BahnUi.Flaeche(_aufbau, "handy_ticket", new Vector3(Start.x, Start.y, -0.3f), 1.05f);
@@ -83,8 +85,35 @@ internal static class BahnTicket
         {
             // Dann eben mit Ziffern
             if (aufbau) UnityEngine.Object.Destroy(aufbau);
+            Zeigen();
             _log.LogError($"Bahn: Ticketscanner: {e}");
         }
+    }
+
+    // Tastenfeld, Portemonnaie und Ziffern ausblenden. Der Knopf zum Schließen sitzt neben dem Hintergrund und bleibt.
+    private static void Verstecken(EnterCodeMinigame spiel)
+    {
+        Versteckt.Clear();
+        var alle = spiel.GetComponentsInChildren<Renderer>(true);
+        var grund = new Bounds();
+        foreach (var maler in alle)
+            if (maler.bounds.size.x * maler.bounds.size.y > grund.size.x * grund.size.y) grund = maler.bounds;
+        foreach (var maler in alle)
+        {
+            var mitte = maler.bounds.center;
+            if (!maler.enabled || Mathf.Abs(mitte.x - grund.center.x) > grund.extents.x || Mathf.Abs(mitte.y - grund.center.y) > grund.extents.y) continue;
+            if (maler.name.Contains("close", StringComparison.OrdinalIgnoreCase)) continue;
+            if (spiel.BackButton && maler.transform.IsChildOf(spiel.BackButton.transform)) continue;
+            maler.enabled = false;
+            Versteckt.Add(maler);
+        }
+    }
+
+    private static void Zeigen()
+    {
+        foreach (var maler in Versteckt)
+            if (maler) maler.enabled = true;
+        Versteckt.Clear();
     }
 
     private static void JedesBild()
@@ -97,6 +126,7 @@ internal static class BahnTicket
         catch (Exception e)
         {
             UnityEngine.Object.Destroy(_aufbau.gameObject);
+            Zeigen();
             _spiel = null;
             _log.LogError($"Bahn: Ticketscanner: {e}");
         }

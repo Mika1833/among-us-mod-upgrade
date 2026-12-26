@@ -10,13 +10,10 @@ namespace TorBugfix;
 /// </summary>
 internal static class BahnKarte
 {
-    // Abstand der Fenster im Gang, Höhe eines Fensters und Höhe seiner Mitte über der Wandkante. Im Spiel nachstellen.
-    private const float Abstand = 3f, Fensterhoehe = 1f, UeberKante = 0.9f;
-
     private static ManualLogSource _log = null!;
     private static ShipStatus? _karte;
-    private static bool _fensterFehlen;
-    private static readonly List<(Vent Schacht, Sprite Bild)> Schaechte = new();
+    private static bool _neu;
+    private static readonly List<(Vent Schacht, SpriteRenderer Maler, Sprite Bild)> Schaechte = new();
 
     internal static bool Aktiv => _karte;
     internal static ShipStatus? Karte => _karte;
@@ -37,9 +34,6 @@ internal static class BahnKarte
         if (__instance.Type != ShipStatus.MapType.Hq) return;
         try
         {
-            foreach (var schacht in __instance.GetComponentsInChildren<Vent>(true))
-                if (schacht.myRend && AssetLoader.Passend("wc_defekt", schacht.myRend.sprite) is { } bild) Schaechte.Add((schacht, bild));
-
             var knopf = __instance.EmergencyButton ? __instance.EmergencyButton.Image : null;
             if (knopf != null)
             {
@@ -48,8 +42,7 @@ internal static class BahnKarte
             }
 
             _karte = __instance;
-            _fensterFehlen = true;
-            _log.LogInfo($"Bahn: Mira umgestaltet, {Schaechte.Count} Schächte");
+            _neu = true;
         }
         catch (Exception e)
         {
@@ -63,11 +56,19 @@ internal static class BahnKarte
         if (!_karte) return;
         try
         {
-            // Erst hier, in Awake sind die Wände noch nicht da.
-            if (_fensterFehlen)
+            // Erst hier, in Awake haben die Schächte noch kein Bild und die Wände fehlen.
+            if (_neu)
             {
-                _fensterFehlen = false;
-                FensterSetzen(_karte!);
+                _neu = false;
+                SchaechteSammeln(_karte!);
+                try
+                {
+                    BahnFenster.Setzen(_karte!, _log);
+                }
+                catch (Exception e)
+                {
+                    _log.LogError($"Bahn: keine Fenster: {e}");
+                }
             }
 
             SchaechteHalten();
@@ -79,13 +80,25 @@ internal static class BahnKarte
         }
     }
 
+    private static void SchaechteSammeln(ShipStatus karte)
+    {
+        foreach (var schacht in karte.GetComponentsInChildren<Vent>(true))
+        {
+            var maler = schacht.myRend ? schacht.myRend : schacht.GetComponent<SpriteRenderer>();
+            if (!maler) maler = schacht.GetComponentInChildren<SpriteRenderer>(true);
+            if (maler && AssetLoader.Passend("wc_defekt", maler.sprite) is { } bild) Schaechte.Add((schacht, maler, bild));
+        }
+
+        _log.LogInfo($"Bahn: {Schaechte.Count} Schächte umgestaltet");
+    }
+
     // Die Klappe geht beim Benutzen wie gewohnt auf und zu, damit jeder sieht, dass jemand im Schacht verschwindet.
     // Danach kommt das eigene Bild zurück.
     private static void SchaechteHalten()
     {
         for (var i = Schaechte.Count - 1; i >= 0; i--)
         {
-            var (schacht, bild) = Schaechte[i];
+            var (schacht, maler, bild) = Schaechte[i];
             // Der Security Guard des Mods hat ihn versiegelt, das muss man sehen.
             if (!schacht || schacht.name.Contains("SealedVent_"))
             {
@@ -93,48 +106,18 @@ internal static class BahnKarte
                 continue;
             }
 
-            if (schacht.myRend.sprite == bild) continue;
+            if (maler.sprite == bild) continue;
             var klappe = schacht.myAnim;
             if (klappe)
             {
-                if (klappe.Playing) continue;
+                // Nur auf Auf- und Zugehen warten. Eine Ruheanimation liefe ewig.
+                var film = klappe.Playing ? klappe.Clip : null;
+                if (film && (film == schacht.EnterVentAnim || film == schacht.ExitVentAnim)) continue;
                 klappe.Stop();
             }
 
-            schacht.myRend.sprite = bild;
+            maler.sprite = bild;
         }
-    }
-
-    // Von jeder Stelle im Gang nach oben bis zur Wand. Wo keine kommt, ist ein Durchgang.
-    private static void FensterSetzen(ShipStatus karte)
-    {
-        var bild = AssetLoader.Bild("ice_fenster");
-        var anzahl = 0;
-        foreach (var raum in karte.GetComponentsInChildren<PlainShipRoom>())
-        {
-            if (raum.RoomId != SystemTypes.Hallway || !raum.roomArea) continue;
-            var flaeche = raum.roomArea.bounds;
-            for (var x = flaeche.min.x + Abstand / 2f; x < flaeche.max.x; x += Abstand)
-            {
-                var y = flaeche.max.y;
-                while (y > flaeche.min.y && !raum.roomArea.OverlapPoint(new Vector2(x, y))) y -= 0.25f;
-                if (y <= flaeche.min.y) continue;
-                // Etwas tiefer anfangen, falls die Fläche des Raums in die Wand reicht
-                var wand = Physics2D.Raycast(new Vector2(x, y - 1f), Vector2.up, 2.5f, Constants.ShipOnlyMask);
-                if (!wand.collider || wand.normal.y > -0.9f) continue;
-
-                var fenster = new GameObject("BahnFenster") { layer = karte.gameObject.layer };
-                fenster.transform.SetParent(karte.transform);
-                // Wie bei Figuren: Was weiter oben steht, liegt weiter hinten.
-                fenster.transform.position = new Vector3(x, wand.point.y + UeberKante, wand.point.y / 1000f);
-                fenster.transform.localScale = Vector3.one * (Fensterhoehe / bild.bounds.size.y / karte.transform.lossyScale.y);
-                fenster.AddComponent<SpriteRenderer>().sprite = bild;
-                anzahl++;
-                _log.LogInfo($"Bahn: Fenster bei {x:F1} / {wand.point.y:F1}");
-            }
-        }
-
-        _log.LogInfo($"Bahn: {anzahl} Fenster gesetzt");
     }
 
     // Läuft bei jedem Spieler, wenn ein Meeting beginnt. Ein eigener RPC würde den Gong doppelt abspielen.

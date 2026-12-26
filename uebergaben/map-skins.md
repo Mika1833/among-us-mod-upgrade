@@ -22,4 +22,5 @@
 - `bau.sh` nutzt verkleinerte Unity-Schnittstellen. Fehlt eine Unity-Funktion, gibt es die vollständigen beim Probebau (`.werkstatt/interop-voll`).
 - Alle Chats bauen dieselbe DLL. Vorher `git pull`, nie gleichzeitig mit „TOR – Tiere & Kostüme“. Fertige Fassungen und Zips macht „TOR – Tests & Pakete“.
 - Submerged ist eine eigene Mod und nicht Teil davon, siehe `voicechat-submerged.md`.
-**Nächster Schritt:** Die Person testet auf Mira. Mit Screenshots und `LogOutput.log` Größen und Positionen nachstellen, dann nach Zustimmung auf `main`.
+**Erster Test (1.9.0):** Ticketscanner und Notbremse laufen im Spiel. Falsch waren Fenster (Wandsuche traf Raumflächen), Schächte (blieben normal) und das sichtbare alte Tastenfeld, in 1.9.1 geändert, noch nicht bestätigt. „Process Data“, „Prime Shields“ und die Durchsage sind noch ungesehen.
+**Nächster Schritt:** 1.9.1 testen lassen. Die Mod schreibt auf Mira `BepInEx/Bahn-Karte.txt` mit Räumen, Bildern, Wänden und Wegen. Damit Fenster und weitere Deko gezielt setzen, danach `Aufschreiben` in `BahnFenster.cs` entfernen. Test-Einstellungen: `tor-bugfix/test-bots/TEST-MIRA-BAHN-CODE.txt`.
