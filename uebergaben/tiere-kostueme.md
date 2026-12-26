@@ -1,6 +1,6 @@
 # Übergabe: TOR – Tiere & Kostüme
 **Ziel:** Eigene Haustiere pflegen, danach eigene Hüte, Visiere, Namensschilder und Farben.
-**Stand (25.12.2026):** 13 Tiere sind in 1.8.6 eingebaut: Cerby, Simba, Wattson, Brie, Splinter, Cubix, Professor, Pauli, Dillo, Waddels, Shelldon, Kermy, Ashley. Acht davon sind in 1.8.7 neu gezeichnet. Alle sind mit 1.8.8 offline im Spiel bestätigt, online noch nicht. Nach 1.8.8 kamen sieben Technik-Tiere dazu, noch nicht im Spiel getestet: Glitch, Orbit, Flimmer, Duplex, Strawberry Pi, Quassel, Argus. Kostüme sind nur Ideen.
+**Stand (25.12.2026):** 13 Tiere sind in 1.8.6 eingebaut: Cerby, Simba, Wattson, Brie, Splinter, Cubix, Professor, Pauli, Dillo, Waddels, Shelldon, Kermy, Ashley. Acht davon sind in 1.8.7 neu gezeichnet. Alle sind mit 1.8.8 offline im Spiel bestätigt, online noch nicht. Mit 1.8.9 kamen sieben Technik-Tiere dazu, noch nicht im Spiel getestet: Glitch, Orbit, Flimmer, Duplex, Strawberry Pi, Quassel, Argus. Kostüme sind nur Ideen.
 **Entschieden:**
 - Stil wie die Tiere aus dem Spiel: dicke dunkle Kontur, weiche Schatten, wenig Kleinteile
 - Cubix und Wattson haben kein Gesicht. Cubix und Kermy tragen die Spielerfarbe, auch auf der Kachel
