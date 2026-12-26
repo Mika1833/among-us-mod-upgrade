@@ -36,6 +36,7 @@
     <EmbeddedResource Include="Quassel.png" LogicalName="Quassel.png" />
     <EmbeddedResource Include="Argus.png" LogicalName="Argus.png" />
     <EmbeddedResource Include="Symbole.png" LogicalName="Symbole.png" />
+    <EmbeddedResource Include="db_assets.bundle" LogicalName="db_assets.bundle" Condition="Exists('db_assets.bundle')" />
   </ItemGroup>
   <!-- Bauen: dotnet build -c Release -p:InteropDir="<Among Us>/BepInEx/interop" -->
   <ItemGroup>

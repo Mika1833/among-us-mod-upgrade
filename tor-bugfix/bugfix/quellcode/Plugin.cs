@@ -106,6 +106,13 @@ public class Plugin : BasePlugin
         Versuche("Haustier", () => Haustier.Patch(harmony, asm, Log));
         Versuche("Hüte", () => Huete.Patch(harmony, asm, Log));
         Versuche("Zufall", () => Zufall.Patch(harmony, Log));
+        // Ohne die Bilder bleibt Mira, wie es ist.
+        if (AssetLoader.Vorhanden)
+        {
+            Versuche("Bahn-Karte", () => BahnKarte.Patch(harmony, Log));
+            Versuche("Bahn-WLAN", () => BahnWlan.Patch(harmony, Log));
+        }
+
         harmony.Patch(Da(AccessTools.Method(typeof(ChatController), nameof(ChatController.AddChat)), "AddChat"), prefix: new HarmonyMethod(typeof(Plugin), nameof(ChatVorher)));
         _soundStop = Da(AccessTools.Method(asm.GetType("TheOtherRoles.SoundEffectsManager", true), "stop"), "stop");
         harmony.Patch(Da(AccessTools.Method(typeof(HudManager), nameof(HudManager.Update)), "HudManager.Update"), postfix: new HarmonyMethod(typeof(Plugin), nameof(NachHud)) { priority = Priority.Last });
