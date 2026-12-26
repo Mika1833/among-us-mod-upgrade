@@ -5,6 +5,7 @@ internal static class Raender
 {
     internal static readonly Dictionary<string, (int Links, int Unten, int Rechts, int Oben)> Von = new()
     {
+        ["Argus.png"] = (65, 6, 18, 10),
         ["Duplex.png"] = (40, 10, 23, 48),
         ["Einsiedlerkrebs.png"] = (5, 7, 3, 35),
         ["Eule.png"] = (25, 11, 17, 31),

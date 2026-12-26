@@ -91,12 +91,13 @@ internal static class Haustier
         Kermy(),
         Ashley(),
         Glitch(),
-        // Orbit, Flimmer und Duplex laufen im Stehen glatt durch, ein übersprungenes Bild fiele bei ihnen auf.
+        // Orbit, Flimmer, Duplex und Argus laufen im Stehen glatt durch, ein übersprungenes Bild fiele bei ihnen auf.
         Neu("Orbit", "Orbit", 1.05f, Durchgehend, 8f),
         Flimmer(),
         Neu("Duplex", "Duplex", 1.1f, Durchgehend, 9f),
         Neu("StrawberryPi", "Strawberry Pi", 0.9f),
         Quassel(),
+        Argus(),
     };
 
     private static Art Neu(string datei, string name, float groesse, int[]? stehen = null, float tempo = 14f, bool spielerfarbe = false) => new()
@@ -187,6 +188,16 @@ internal static class Haustier
         art.Zeilen = 5;
         art.Besonderes = new[] { 28, 29, 30, 29, 30, 29, 31, 32, 33, 32, 33, 32, 34, 34 };
         (art.Fruehestens, art.Spaetestens) = (10f, 15f);
+        return art;
+    }
+
+    // Tastet ab und zu mit einem Strahl den Boden ab
+    private static Art Argus()
+    {
+        var art = Neu("Argus", "Argus", 1f, Durchgehend, 9f);
+        art.Zeilen = 5;
+        art.Besonderes = new[] { 28, 29, 30, 31, 32, 32, 32, 33, 34, 29, 30, 31, 32, 32, 33, 34, 28 };
+        (art.Fruehestens, art.Spaetestens) = (15f, 20f);
         return art;
     }
 

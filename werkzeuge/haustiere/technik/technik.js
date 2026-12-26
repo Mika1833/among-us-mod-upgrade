@@ -1,5 +1,5 @@
-// Orbit, Flimmer, Duplex, Strawberry Pi und Quassel im Stil der übrigen Tiere. Aufruf: node technik/technik.js, danach python3 packen.py.
-// 28 Bilder zu je 288x224: 0-7 Stehen, 8-15 Laufen, 16-23 Streicheln, 24-25 Trauern, 26-27 Erschrecken, bei Quassel 28-34 Plappern
+// Orbit, Flimmer, Duplex, Strawberry Pi, Quassel und Argus im Stil der übrigen Tiere. Aufruf: node technik/technik.js, danach python3 packen.py.
+// 28 Bilder zu je 288x224: 0-7 Stehen, 8-15 Laufen, 16-23 Streicheln, 24-25 Trauern, 26-27 Erschrecken, 28-34 bei Quassel Plappern, bei Argus Scannen
 // Schrift nur, wenn sie auch gespiegelt stimmt (OHO, AHA): Schaut ein Tier nach links, steht sie sonst verkehrt.
 const {chromium}=require('playwright');let n=0;
 const oval=(x,y,a,b)=>`M${x-a} ${y} a${a} ${b} 0 1 0 ${2*a} 0 a${a} ${b} 0 1 0 ${-2*a} 0z`;
@@ -134,4 +134,43 @@ const ROB=[...A8.map(k=>({b:1.2-1.2*co(k),n:2.5*si(k),bx:3*si(k)||.1,a:k===5?'zu
  {a:'weit',b:2,n:-5,al:an(-1,-70),ar:an(1,-70),kl:13,sagt:'!AAA!',bx:.1,red:3},{a:'weit',b:5,n:4,al:an(-1,-50),ar:an(1,-55),kl:8,sagt:'!AAA!',bx:.1,red:5},
  // 28-34 winkt und plappert
  ...[0,1,2,3,4,5,6].map(k=>({b:1.2-1.2*co(k),n:2.5*si(k),bx:3,al:an(-1,[20,-25,-42,-15,-42,-15,20][k]),ar:an(1,62+6*si(k)),kl:[4,10,4,13,5,9,3][k],red:k+1,sagt:k<3?'OHO':k===3?'':'AHA',by:-2*si(k,2),led:k%2,fa:7*si(k,2)}))];
-malen([['Orbit',SAT.map(v=>()=>sat(v))],['Flimmer',CRT.map(v=>()=>'<g transform="translate(12.8 20.1) scale(.9)">'+crt(v)+'</g>')],['Duplex',Q.map(v=>()=>quant(v))],['StrawberryPi',PIF.map(v=>()=>pi(v))],['Quassel',ROB.map(v=>()=>rob(v))]]);
+// ---------------- Argus: schwebende Stahlkugel mit rotem Auge, die Panzerung öffnet sich
+const AR={K:'#14161f',F:'#9aa5b4',S:'#596577',L:'#dbe5ea',D:'#39424f',R:'#ff3b30',RD:'#a3121a',RL:'#ff9a7a'};
+function argus(o){const gr=o.a==='froh',LR=gr?'#4dff7a':AR.R,LL=gr?'#d6ffdf':AR.RL,LG=gr?'#a6ffba':'#ff8a70';const l=o.liegt,y=l?151:102+(o.y||0),T=`translate(${126+(o.x||0)} ${y}) rotate(${o.n||0})`,a=o.auf||0,R=54,ex=9+(o.bx||0),ey=(o.by||0),an=!l||o.rest,h=o.hell===undefined?1:o.hell;
+ // fünf ungleiche Panzerplatten: Winkel am Rand, dazwischen geknickte Nähte. Jede rückt in ihre Richtung nach außen
+ const P=w=>{const z=w*Math.PI/180;return `${(R*Math.cos(z)).toFixed(1)} ${(R*Math.sin(z)).toFixed(1)}`},bg=(u,v)=>`L${P(u)} A${R} ${R} 0 0 1 ${P(v)}`;
+ const J1='-4 -14',J2='12 14',na='-13 -30 L-26 -34',nb='38 -24 L41 -12',nd='-6 33 L-22 31',ne='-27 -4 L-34 9';
+ const nb2='41 -12 L38 -24',nd2='-22 31 L-6 33',ne2='-34 9 L-27 -4',na2='-26 -34 L-13 -30';
+ const licht=`<path d="M-70 4 Q-20 18 10 8 T70 -12 V70 H-70z" fill="${AR.S}"/><path d="M-70 30 Q-20 44 14 34 T70 14 V70 H-70z" fill="${AR.D}"/>`;
+ const stuecke=[
+  [-72,`M${J1} L${na} ${bg(-128,-22)} L${nb} z`,strich('M6 -52 V-42 L14 -36 H34',AR.D,3)+kr(24,-44,2.4,AR.D)],
+  [10,`M${J1} L${nb2} ${bg(-22,52)} L${J2} z`,strich('M52 8 H40 L34 18',AR.D,3)+strich('M41 26 l9 -6',AR.F,2.5)],
+  [88,`M${J2} ${bg(52,122)} L${nd2} z`,kr(6,44,2.4,AR.K)],
+  [152,`M${J2} L${nd} ${bg(122,172)} L${ne2} L${J1} z`,strich('M-44 18 l13 5 M-41 26 l12 5 M-36 34 l9 4',AR.K,3.6)],
+  [205,`M${J1} L${ne} ${bg(172,232)} L${na2} z`,`<path d="M-60 -2 L-30 -44 L-22 -40 L-52 4z" fill="#c9453a"/>`+strich('M-47 -10 Q-43 -27 -32 -38',AR.L,5)]];
+ const pl=stuecke.map(([w,d,x])=>{const z=w*Math.PI/180,m=a*1.25+.8;return {t:`${T} translate(${(m*Math.cos(z)).toFixed(2)} ${(m*Math.sin(z)).toFixed(2)})`,f:AR.F,d,innen:(w===205?x.split('/>')[0]+'/>'+licht+x.slice(x.indexOf('/>')+2):licht+x)}});
+ const seite=q=>[{t:`${T} translate(${q*(R+a+3)} 0)`,f:AR.D,d:rr(-7,-15,14,30,5),drauf:`<rect x="-3" y="-7" width="6" height="14" rx="3" fill="${an?LR:'#4b2a2e'}"/>`}];
+ const ant=[{t:`${T} translate(${-24-a} ${-46-a}) rotate(${-20+(o.fa||0)})`,duenn:1,f:AR.F,d:'M-2.6 6 L-1.8 -25 H1.8 L2.6 6z'}];
+ const schub=l?'':`<g transform="${T} translate(0 ${R+a+13})"><path d="M-17 0 Q-10 ${20+(o.sub||0)} 0 ${27+(o.sub||0)*1.6} Q10 ${20+(o.sub||0)} 17 0z" fill="#59d8ff" opacity=".45"/><path d="M-9 0 Q-5 ${11+(o.sub||0)*.6} 0 ${16+(o.sub||0)} Q5 ${11+(o.sub||0)*.6} 9 0z" fill="#e2faff" opacity=".85"/></g>`;
+ const auge=o.a==='froh'?strich(`M${ex-13} 7 q13 -21 26 0`,LR,8)+strich(`M${ex-11} 4 q11 -15 22 0`,LL,3)
+  :o.a==='zu'?strich(`M${ex-13} 0 H${ex+13}`,AR.R,6)
+  :!an?kr(ex,0,14,'#2b1519')+kr(ex,0,6,'#4b2026')
+  :kr(ex,ey*.5,17,AR.RD)+kr(ex+(o.bx||0)*.45,ey,o.a==='weit'?8:12,AR.R)+kr(ex+(o.bx||0)*.6,ey,o.a==='weit'?3.5:5.5,'#ffd9c2')+kr(ex+(o.bx||0)*.4+5,ey-7,3,'#fff');
+ const schein='';
+ // feiner Strahl, der zum Ende hin ausläuft, mit kleinem Lichtpunkt und hauchdünnem Fächer
+ const scan=o.scan!==undefined?(()=>{const g='l'+(n0++),x0=ex+(o.bx||0)*.6,y0=ey+2,[x,z]=o.scan,L=Math.hypot(x-x0,z-y0),nx=-(z-y0)/L*9,ny=(x-x0)/L*9;
+  return `<g transform="${T}"><defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="${x0}" y1="${y0}" x2="${x}" y2="${z}"><stop offset="0" stop-color="#ff5a45" stop-opacity=".95"/><stop offset="1" stop-color="#ff3b30" stop-opacity=".45"/></linearGradient></defs>
+   <path d="M${x0} ${y0} L${x+nx} ${z+ny} L${x-nx} ${z-ny}z" fill="url(#${g})" opacity=".2"/><path d="M${x0} ${y0} L${x} ${z}" stroke="url(#${g})" stroke-width="2.4" stroke-linecap="round"/><path d="M${x0} ${y0} L${x} ${z}" stroke="#ffe3da" stroke-width=".9" stroke-linecap="round" opacity=".8"/>${kr(x,z,5.5,AR.R,.3)}${kr(x,z,2.4,'#ffd9c2')}</g>`})():'';
+ const funk=(o.funk||[]).map(([x,z,r])=>`<path d="M${x} ${z-r} l${r*.35} ${r*.65} l${r*.65} ${r*.35} l${-r*.65} ${r*.35} l${-r*.35} ${r*.65} l${-r*.35} ${-r*.65} l${-r*.65} ${-r*.35} l${r*.65} ${-r*.35}z" fill="#ffd34f" stroke="${AR.K}" stroke-width="2.5"/>`).join('');
+ return schat(126,l?50:38-Math.min(0,(o.y||0))*-.4)+schub+bild(AR.K,[...ant,...seite(-1),...seite(1),
+  {t:T,f:gr?'#12201a':'#1d1218',d:oval(0,0,R-5+a*.35,R-5+a*.35),drauf:an?kr(0,0,R-10,LR,.28+.3*Math.min(1,a/9)):''},...(l?[]:[{t:`${T} translate(0 ${R+a+2})`,f:AR.D,d:'M-19 -6 H19 L13 7 H-13z'}]),...pl,
+  {t:T,f:'#6f7b8c',d:oval(ex,0,27,27),innen:`<path d="M${ex-40} -40 H${ex+40} L${ex-30} 24z" fill="${AR.D}"/>`+strich(`M${ex-9} 23.5 Q${ex+18} 22 ${ex+23} -6`,AR.L,2.6),
+   drauf:(()=>{const c='a'+(n0++);return kr(ex,0,20.5,AR.K)+(an?kr(ex,1,20,LR,.24*h):'')+`<clipPath id="${c}"><path d="${oval(ex,0,20,20)}"/></clipPath><g clip-path="url(#${c})"><g transform="translate(${ex} 2) scale(.86) translate(${-ex} 0)">${auge}</g><path d="M${ex-24} -24 H${ex+24} V-2 Q${ex+14} -15 ${ex} -14.5 Q${ex-15} -13 ${ex-24} 9z" fill="#07070c" opacity=".62"/></g>`+(an?strich(`M${ex+6} 17.5 Q${ex+15} 14 ${ex+18} 4`,LG,2):'')})()}])+schein+scan+funk}
+const ARG=[...A8.map(k=>({y:-3.5*si(k),n:2.5*si(k,1,.2),bx:[0,0,6,6,0,-7,-7,0][k],auf:1+1*si(k),sub:3*si(k,3),fa:4*si(k),hell:.8+.2*co(k)})),
+ ...A8.map(k=>({y:-9-3*si(k,2),n:13+2*si(k,2),bx:6,auf:1,sub:7+4*co(k,3),fa:-14+4*si(k,2)})),
+ ...A8.map(k=>({a:'froh',y:-6-5*Math.abs(si(k)),n:9*si(k),auf:4+3.5*co(k,2),sub:4+3*si(k,3),fa:10*si(k,2)})),
+ {liegt:1,n:-24,auf:2,rest:1,hell:.5,a:'zu',fa:-40,funk:[[196,112,9],[184,96,6]]},{liegt:1,n:-24,auf:2,fa:-40},
+ {a:'weit',y:-12,n:-7,auf:10,sub:8,fa:-10,hell:1.4},{a:'weit',y:-9,n:6,auf:8,sub:4,fa:12,hell:1.4},
+ // 28-34 tastet mit einem Strahl den Boden ab
+ ...[[119,8],[118,30],[114,52],[107,74],[96,92],[112,60],[119,22]].map((v,i)=>({y:-3.5*si(i),n:0,bx:6,by:v[1]*.06,auf:2,scan:v,sub:3*si(i,3)}))];
+malen([['Orbit',SAT.map(v=>()=>sat(v))],['Flimmer',CRT.map(v=>()=>'<g transform="translate(12.8 20.1) scale(.9)">'+crt(v)+'</g>')],['Duplex',Q.map(v=>()=>quant(v))],['StrawberryPi',PIF.map(v=>()=>pi(v))],['Quassel',ROB.map(v=>()=>rob(v))],['Argus',ARG.map(v=>()=>argus(v))]]);
